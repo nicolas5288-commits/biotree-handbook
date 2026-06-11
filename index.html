@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 電商內容創作實戰班 v13 · Biotree</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+  // Print readiness signal: set body[data-fonts-ready] when all webfonts loaded
+  document.addEventListener('DOMContentLoaded',()=>{
+    if(document.fonts && document.fonts.ready){
+      document.fonts.ready.then(()=>{document.body.setAttribute('data-fonts-ready','1');});
+    } else { document.body.setAttribute('data-fonts-ready','1'); }
+  });
+</script>
+<style>
+:root{
+  --sky:#6ED0EE; --deep:#3BA8D0; --ink:#0F2A38; --mute:#5A7785;
+  --bg:#F4FBFE; --paper:#FFFFFF; --line:#D6EAF2;
+  --accent:#FF8A3D; --ok:#22A06B; --warn:#E8B931;
+  --code-bg:#0F2A38; --code-text:#E6F4FA; --code-key:#6ED0EE; --code-str:#FFCB7B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);scroll-behavior:smooth;-webkit-font-feature-settings:"palt";font-feature-settings:"palt"}
+body{overflow-x:hidden}
+
+/* Slide container */
+.deck{position:relative;width:100%;min-height:100vh}
+.slide{
+  width:100%;min-height:100vh;padding:48px 72px 96px;
+  display:none;flex-direction:column;
+  background:var(--paper);
+  page-break-after:always;
+}
+.slide.active{display:flex;animation:fadeIn .25s ease-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Header */
+.s-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:2px solid var(--line);margin-bottom:32px;font-size:13px;color:var(--mute);letter-spacing:1px}
+.s-head .brand{font-weight:700;color:var(--deep)}
+.s-head .pg{font-variant-numeric:tabular-nums}
+
+/* Typography */
+h1.title{font-size:64px;line-height:1.1;font-weight:900;color:var(--ink);margin-bottom:18px;letter-spacing:-1px}
+h1.title .grad{background:linear-gradient(90deg,var(--sky),var(--deep));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2.h{font-size:38px;line-height:1.2;font-weight:800;margin-bottom:8px;color:var(--ink)}
+h3.sub{font-size:18px;font-weight:500;color:var(--mute);margin-bottom:28px;line-height:1.5}
+h4{font-size:20px;font-weight:700;color:var(--deep);margin:24px 0 10px}
+p{font-size:16px;line-height:1.7;margin-bottom:10px}
+ul,ol{margin:8px 0 12px 22px}
+li{font-size:16px;line-height:1.8;margin-bottom:4px}
+strong{color:var(--ink)}
+.lead{font-size:18px;line-height:1.7;color:var(--ink)}
+.muted{color:var(--mute)}
+
+/* Cover */
+.cover{justify-content:center;align-items:flex-start;padding:96px 96px;background:linear-gradient(135deg,#EAF7FC 0%,#FFFFFF 60%,#F4FBFE 100%)}
+.cover .badge{display:inline-block;background:var(--deep);color:white;padding:6px 14px;border-radius:99px;font-size:13px;letter-spacing:2px;margin-bottom:24px}
+.cover h1{font-size:84px;line-height:.95;letter-spacing:-2px;margin-bottom:24px;font-weight:900}
+.cover .meta{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;width:100%;font-size:14px;color:var(--mute)}
+.cover .meta b{color:var(--ink);font-weight:700;font-size:16px}
+
+/* Part divider */
+.part-divider{justify-content:center;align-items:center;background:linear-gradient(135deg,var(--deep) 0%,#246F8F 100%);color:white;text-align:center}
+.part-divider .num{font-size:120px;font-weight:900;line-height:1;letter-spacing:-4px;color:rgba(255,255,255,.18)}
+.part-divider h1{font-size:64px;font-weight:800;margin-top:-30px}
+.part-divider p{font-size:20px;color:rgba(255,255,255,.85);margin-top:12px;max-width:720px}
+
+/* Cards / boxes */
+.row{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:18px 0}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin:16px 0}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:22px}
+.card .tag{display:inline-block;background:var(--sky);color:var(--ink);font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:10px;letter-spacing:1px}
+.card h5{font-size:18px;font-weight:700;margin-bottom:8px;color:var(--ink)}
+.card p{font-size:14px;color:var(--mute);line-height:1.6}
+
+.callout{background:#EAF7FC;border-left:4px solid var(--deep);padding:14px 18px;border-radius:6px;margin:14px 0;font-size:15px;line-height:1.7}
+.callout.warn{background:#FFF7E6;border-left-color:var(--warn)}
+.callout.ok{background:#E7F7EF;border-left-color:var(--ok)}
+.callout.accent{background:#FFF1E6;border-left-color:var(--accent)}
+.callout b{color:var(--ink)}
+
+.deliver{background:#E7F7EF;border:1.5px solid #B0E2C7;border-radius:12px;padding:14px 18px;margin:16px 0;font-size:15px}
+.deliver .ck{color:var(--ok);font-weight:800;margin-right:6px}
+
+/* Code block */
+.code{background:var(--code-bg);color:var(--code-text);border-radius:12px;padding:22px 24px;font-family:"JetBrains Mono","Noto Sans TC","SF Mono",Menlo,Consolas,"PingFang TC",monospace;font-size:13px;line-height:1.65;overflow-x:auto;white-space:pre-wrap;margin:14px 0;position:relative;box-shadow:0 6px 28px -16px rgba(15,42,56,.45)}
+.code .label{position:absolute;top:10px;right:14px;font-size:11px;color:var(--code-key);letter-spacing:2px;text-transform:uppercase}
+.code .copy{position:absolute;top:10px;right:96px;font-size:11px;color:var(--code-text);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:3px 10px;cursor:pointer;font-family:inherit}
+.code .copy:hover{background:rgba(255,255,255,.18)}
+.code b{color:var(--code-key);font-weight:600}
+.code i{color:var(--code-str);font-style:normal}
+.code .c{color:#7DA9BD}
+
+/* Tables */
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;line-height:1.5}
+th{background:#EAF7FC;color:var(--deep);font-weight:700;font-size:13px;letter-spacing:1px}
+td .em{color:var(--accent);font-weight:700}
+
+/* Numbered steps */
+.steps{counter-reset:step;list-style:none;margin:14px 0 14px 0}
+.steps li{position:relative;padding:10px 0 10px 50px;border-bottom:1px dashed var(--line);font-size:15px;line-height:1.6;list-style:none}
+.steps li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:8px;width:34px;height:34px;border-radius:50%;background:var(--deep);color:white;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.steps li:last-child{border-bottom:none}
+
+/* Pill list */
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pill{background:#EAF7FC;color:var(--deep);padding:5px 12px;border-radius:99px;font-size:13px;font-weight:600}
+
+/* Nav */
+.nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:rgba(15,42,56,.92);backdrop-filter:blur(8px);color:white;border-radius:99px;padding:8px 16px;display:flex;align-items:center;gap:10px;font-size:13px;z-index:100;box-shadow:0 12px 40px -10px rgba(15,42,56,.4)}
+.nav button{background:transparent;border:1px solid rgba(255,255,255,.25);color:white;border-radius:99px;width:32px;height:32px;cursor:pointer;font-size:14px;transition:.15s}
+.nav button:hover{background:rgba(255,255,255,.18)}
+.nav .pgnum{font-variant-numeric:tabular-nums;min-width:60px;text-align:center;letter-spacing:1px}
+.nav .toc-btn{padding:0 12px;width:auto;font-size:12px;letter-spacing:1px}
+.nav .pbar{height:3px;background:rgba(255,255,255,.18);border-radius:99px;width:120px;overflow:hidden}
+.nav .pbar i{display:block;height:100%;background:var(--sky);width:0;transition:.3s}
+
+/* TOC overlay */
+.toc{position:fixed;inset:0;background:rgba(15,42,56,.95);backdrop-filter:blur(12px);z-index:200;display:none;padding:60px 80px;overflow-y:auto;color:white}
+.toc.open{display:block}
+.toc h2{font-size:32px;margin-bottom:24px;color:white}
+.toc ul{list-style:none;margin:0;columns:2;column-gap:48px}
+.toc li{padding:8px 0;cursor:pointer;font-size:15px;border-bottom:1px solid rgba(255,255,255,.08);break-inside:avoid;color:rgba(255,255,255,.9)}
+.toc li:hover{color:var(--sky)}
+.toc li .pn{display:inline-block;width:36px;color:var(--sky);font-variant-numeric:tabular-nums;font-weight:700}
+.toc .close{position:absolute;top:24px;right:24px;background:transparent;border:1px solid rgba(255,255,255,.3);color:white;border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:20px}
+.toc h3{font-size:14px;color:var(--sky);text-transform:uppercase;letter-spacing:2px;margin:24px 0 8px;break-before:column}
+
+/* Print */
+@page{size:A4 landscape;margin:0}
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;color-adjust:exact!important}
+  .nav,.toc{display:none!important}
+  .slide{display:flex!important;page-break-after:always;break-after:page;min-height:auto;height:210mm;width:297mm;padding:18mm 22mm;overflow:hidden}
+  .slide:last-child{page-break-after:auto}
+  .cover{padding:24mm 28mm}
+  body{background:white;margin:0}
+  .deck{width:auto}
+  h1.title{font-size:54px}
+  .cover h1{font-size:64px}
+  h2.h{font-size:30px}
+  .code{font-size:11.5px;line-height:1.55;padding:14px 16px;box-shadow:none;break-inside:avoid}
+  .code .copy{display:none}
+  table{font-size:12.5px;break-inside:avoid}
+  th,td{padding:6px 10px}
+  .row,.row3{break-inside:avoid}
+  .deliver,.callout{break-inside:avoid;font-size:13px}
+  li{font-size:13.5px}
+}
+@media (max-width:900px){
+  .slide{padding:32px 24px 80px}
+  h1.title{font-size:42px}.cover h1{font-size:54px}
+  .row,.row3{grid-template-columns:1fr}
+  .toc ul{columns:1}
+}
+</style>
+</head>
+<body>
+
+<div class="deck">
+
+<!-- ============ SLIDE 1 · 封面 ============ -->
+<section class="slide cover active">
+  <span class="badge">BIOTREE · v13</span>
+  <h1>AI 電商內容<br><span style="background:linear-gradient(90deg,var(--sky),var(--deep));-webkit-background-clip:text;color:transparent">創作實戰班</span></h1>
+  <p class="lead" style="max-width:640px;color:var(--mute)">3.5 小時，從 0 到完整內容工廠。<br>一個 Claude 視窗搞定貼文、限動、Reels、廣告片。</p>
+  <div class="meta">
+    <div>
+      <b>講師｜林子崴 Elvis</b><br>
+      ViralArc AI 共同創辦人 · 3 年 / 15+ NBA 球星 / 3 億流量
+    </div>
+    <div style="text-align:right">
+      <b>v13.0</b><br>2026-05-09
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 2 · 課程地圖 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">課程地圖</span><span class="pg">2</span></div>
+  <h2 class="h">3.5 小時你會帶走的東西</h2>
+  <h3 class="sub">不是聽完，是做完。每一章結尾都有「✅ 你會得到」具體交付物。</h3>
+
+  <div class="row3">
+    <div class="card"><span class="tag">PART 1 · 60 分</span><h5>前置準備</h5>
+      <p>裝 Skills、連 MCP、餵故事、設風格 — 一次到位，後面所有 Prompt 都自動讀</p></div>
+    <div class="card"><span class="tag">PART 2 · 50 分</span><h5>素材庫地基</h5>
+      <p>拍 2 張關鍵照 → AI 自動產 30 張素材包（人+產品 10 / 純人 10 / 純產品 10）</p></div>
+    <div class="card"><span class="tag">PART 3 · 80 分</span><h5>5 模板創作</h5>
+      <p>貼文 / 限動 / 對嘴金句 / Reels / 廣告 — 每模板一個 Prompt，自動配圖</p></div>
+  </div>
+
+  <h4>核心心法（5 個字）</h4>
+  <div class="callout accent"><b>拖檔 + 講話。</b>從頭到尾只開 Claude 一個視窗。素材上傳、生圖、生影片、對嘴、廣告 preset — Claude 透過 Higgsfield MCP 後台全自動處理，你不用切視窗、不用複製 Prompt 跨平台。</div>
+
+  <table>
+    <tr><th width="60">#</th><th>學員只做</th><th>Claude 自動做</th></tr>
+    <tr><td>1</td><td>把照片拖進對話、講需求</td><td>upload_image / generate_image / generate_video / marketing_studio_video</td></tr>
+    <tr><td>2</td><td>選變體、講「光太冷重生」</td><td>調參數重跑、維護 M01–M32 對照表</td></tr>
+    <tr><td>3</td><td>下載成品</td><td>路由到對的 model（nano_banana_2 / soul_2 / Avatar 流程）</td></tr>
+  </table>
+
+  <div class="callout accent"><b>⚠️ 全局鐵則 — 選圖/選影片時必輸出可點擊連結 + 自動下載</b><br>
+  每次生圖或生影片讓我選變體時，Claude 必須在回覆內以 Markdown 格式輸出每個變體的直連 URL，讓我直接點連結在瀏覽器看圖後再選：<br>
+  <code>[v1](圖片rawUrl) · [v2](圖片rawUrl) · [v3](圖片rawUrl) · [v4](圖片rawUrl)</code><br>
+  禁止只說「如圖 v1/v2/v3」或只顯示 widget 而不輸出連結。每次選擇都必須附連結。<br>
+  <b>下載鐵則：</b>我選定後，Claude 立即用 curl 將選定圖片/影片下載到 <code>生圖產出/</code> 資料夾（路徑以知識庫內的素材庫路徑為準），命名格式 <code>Mxx_場景名.png</code>（影片 .mp4）。不需要我提醒，選完自動下載。</div>
+
+  <div class="callout warn"><b>⚠️ 全局鐵則 — 影片一律「中文交付、畫面無字」</b><br>
+  所有影片（對嘴 / Reels / 廣告）<b>絕不能冒出英文字幕或英文旁白</b>。做法：<br>
+  ① 影片 <b>prompt 用英文寫</b>（模型對英文最準），但每段 prompt 結尾<b>必加</b>：<code>no on-screen text, no captions, no subtitles, no English words or signage, clean plate</code> — 讓模型留乾淨畫面（AI 生字會亂碼／生英文不對）。<br>
+  ② <code>generate_audio</code> 一律 <b>false</b>，不讓模型自動生英文語音。<br>
+  ③ <b>產品包裝上的原印刷字例外</b>（LOVEFIT / Biotree logo 要與參考圖一致，那不算「生字」）。<br>
+  ④ <b>中文口白＋字幕一律在 CapCut 後製加</b>：繁體中文、台灣用語，套 06 語氣 + 12 關鍵詞。<br>
+  ⑤ 要 <b>AI 生中文語音</b> → 走對嘴流程（中文音檔：克隆聲音或自錄 → seedance <code>audio</code> 參考 lipsync）；對白中文原文用引號包進英文 prompt、<b>不翻譯</b>。</div>
+</section>
+
+<!-- ============ SLIDE 3 · PART 1 標題頁 ============ -->
+<section class="slide part-divider">
+  <div class="num">01</div>
+  <h1>前置準備</h1>
+  <p>把 Claude 變成你的專屬內容工廠。<br>這 60 分鐘做完，後面 Prompt 通通不用再填故事 / 受眾 / 風格。</p>
+</section>
+
+<!-- ============ SLIDE 4 · 1.1 安裝 Skills ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 1 · 前置準備</span><span class="pg">4</span></div>
+  <h2 class="h">1.1　安裝 Biotree Skills 包</h2>
+  <h3 class="sub">把 50 個 SKILL.md 一次裝進 Claude — 從此「啟動 [skill 名]」一句話跑完整套 SOP</h3>
+
+  <div class="row">
+    <div class="card"><span class="tag">方法 A · Claude Code 桌面版</span><h5>5 分鐘 · 推薦給新手</h5>
+      <ol>
+        <li>打開我提供的雲端資料夾連結</li>
+        <li>整包下載到電腦 → 解壓縮</li>
+        <li>放進你的專案資料夾（skill 檔 + 品牌知識庫）</li>
+        <li>用 Claude Code 開這個資料夾 → 自動讀取</li>
+      </ol>
+    </div>
+    <div class="card"><span class="tag">方法 B · Claude Code CLI</span><h5>2 分鐘 · 給工程師</h5>
+      <ol>
+        <li>下載雲端資料夾 → 解壓縮</li>
+        <li><code>cd ~/.claude/skills</code> → 把 skill 檔複製進來</li>
+        <li>開新對話 Claude 自動載入</li>
+      </ol>
+    </div>
+  </div>
+
+  <h4>裝完後驗證 — 貼這段進對話</h4>
+  <div class="code"><span class="label">VERIFY</span><button class="copy">Copy</button>我剛把 Biotree Skills 包裝好了（資料夾 Biotree_Skills包）。請完成 4 件事，全程只讀檔案、不要腦補內容：
+
+<b>1.</b> 清點：這個資料夾讀到幾個 skill？（每個檔開頭有 <i>name:</i> / <i>description:</i> 的才算）
+   應為 50 個編號 skill ＋ 1 個加碼 Higgsfield Content Factory（共 51 檔）。
+<b>2.</b> 把讀到的 skill 用每個檔的 <i>name:</i>，按 12 大類分組列出：
+   品牌策略地基 / 內容企劃發想 / 個人品牌故事 / 文案貼文 / 限動 /
+   影音腳本Reels / 視覺生圖 / 發布重用工具 / 數據分析 /
+   文件簡報 / 流程教練 / 系統工具
+<b>3.</b> 確認規則：當我說「啟動 <i>[skill 名]</i>」，你會打開那個 <i>name:</i> 對應的檔案，
+   照裡面流程一步步跑（看到「📂 讀取並執行 Skill」就照做），不自己改流程、不跳步驟。
+<b>4.</b> 回報：「✅ 讀到 X 個 skill（50 編號 + Higgsfield 加碼），12 類就緒，準備好了」
+
+數量對不上或有缺檔，列出缺哪幾個，我重傳。</div>
+
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>Claude 確認 50 個編號 Skill（＋ Higgsfield 加碼）全部認得，後面所有「啟動 XX Skill」自動跑 SOP</div>
+
+  <h4>進階：一次驗證全部（內容 + 營運 + 知識庫，整包一起裝就用這句）</h4>
+  <div class="code"><span class="label">VERIFY ALL</span><button class="copy">Copy</button>我把 Biotree 整包都放好了。請一次驗證，先分清楚各資料夾的角色（只讀檔、不腦補）：
+
+<b>1.</b> 內容 Skills（<i>Biotree_Skills包/</i>）：應 50 個編號 skill ＋ Higgsfield Content Factory（共 51 檔，每檔開頭有 <i>name:</i> 才算）。按 12 大類列出讀到的 skill：
+   品牌策略地基 / 內容企劃發想 / 個人品牌故事 / 文案貼文 / 限動 /
+   影音腳本Reels / 視覺生圖 / 發布重用工具 / 數據分析 /
+   文件簡報 / 流程教練 / 系統工具
+<b>2.</b> 營運工具包（<i>營運工具包/</i>，應 6 個）：①報表 ②IG數據 ③腳本 ④審片 ⑤競品 ⑥投放
+<b>3.</b> 品牌知識庫（<i>bio tree品牌知識庫/</i>，應 20 份）：這是 skill 的「素材／燃料」不是 skill，確認讀到，並指出哪幾份還是 [待填]
+<b>4.</b> 規則：我說「啟動 <i>[skill 名]</i>」就打開那個 <i>name:</i> 對應的檔案照流程跑；內容任務先自動載入品牌知識庫
+<b>5.</b> 回報：「✅ 內容 50（＋Higgsfield 加碼）+ 營運 6 就緒，知識庫 X/20 已填，準備好了」
+
+任何一包數量對不上或缺檔，列出缺哪幾個，我重傳。</div>
+</section>
+
+<!-- ============ SLIDE 5 · 1.2 連 MCP ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 1 · 前置準備</span><span class="pg">5</span></div>
+  <h2 class="h">1.2　連 Higgsfield MCP（一次性，永久受用）</h2>
+  <h3 class="sub">這是 PART 1 唯一需要你動手到 Claude 設定頁的步驟。連完之後永遠不用再碰 Higgsfield 網站。</h3>
+
+  <ol class="steps">
+    <li>登入 claude.ai → 左下頭像 → <b>Settings</b>（確認你是 Pro / Team / Max 付費版）</li>
+    <li>左欄 <b>Customize</b></li>
+    <li>點擊 <b>Connectors</b></li>
+    <li>右上角「<b>+</b>」字符號點擊</li>
+    <li>點擊 <b>Add custom connector</b></li>
+    <li>填兩欄：<br>　Name：<code>Higgsfield</code>　　URL：<code>https://mcp.higgsfield.ai/mcp</code></li>
+    <li>點 Add → Connect → 跳轉 Higgsfield 登入頁授權</li>
+    <li>回 Claude，工具列看到 Higgsfield 圖示 = 完成</li>
+  </ol>
+
+  <h4>裝完驗證 — 貼進對話</h4>
+  <div class="code"><span class="label">VERIFY MCP</span><button class="copy">Copy</button>請呼叫 Higgsfield MCP 完成 5 件事：
+
+<b>1.</b> 用 <i>list_models</i> 列出所有可用的圖片 + 影片 + 對嘴模型
+<b>2.</b> 確認以下 model_id 都存在（後面課程會用到）：
+   圖片：<i>nano_banana_2</i>, <i>soul_2</i>, <i>gpt_image_2</i>
+   影片：<i>seedance_2_0</i>, <i>kling3_0</i>, <i>wan2_6</i>
+   對嘴：<i>seedance_2_0</i>（audio role lipsync）
+<b>3.</b> 用 balance（或對應工具）查我目前 credit 餘額
+<b>4.</b> 設定鐵則並記下：
+   ✓ 之後所有生圖／生影片，<b>透過 MCP 直接執行</b>
+   ✓ 不要叫我複製 Prompt 到 Higgsfield 網站
+   ✓ 我拖進對話的圖，你自動 <i>upload_image</i> 取得 URL 並維護一份
+     對照表（M01 → url_a, M02 → url_b...），後面我說「用 M01」
+     你自動代入正確 URL
+<b>5.</b> 用 Bash 確認 <code>生圖產出/</code> 資料夾存在（路徑以知識庫內的素材庫路徑為準）
+<b>6.</b> 回報：「✅ MCP 已就緒，credit 餘額 X，對照表已建立空白，生圖產出資料夾已確認」</div>
+
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>MCP 工具列就緒、credit 顯示、Claude 確認「素材庫對照表」邏輯，從此你只講話、不切視窗</div>
+</section>
+
+<!-- ============ SLIDE 6 · 1.3 餵 知識庫 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 1 · 前置準備</span><span class="pg">6</span></div>
+  <h2 class="h">1.3　餵 知識庫：能丟的全部丟</h2>
+  <h3 class="sub">過去貼文截圖 / 客戶 LINE / 廠商 DM / 競品 IG / Pinterest 風格圖 — 一個 Prompt 全自動分類歸檔</h3>
+
+  <div class="callout"><b>核心原則：</b>Claude 寫得「像不像你」差別不在 AI 強弱，差別在你給它多少素材。今天能丟的全部丟，Claude 自己分類、馬賽克化、寫進知識庫。</div>
+
+  <div class="code"><span class="label">FEED 知識庫</span><button class="copy">Copy</button>把資料丟進對話，請 Claude 照下面規則自動分類歸檔。
+
+我接下來會在這個對話一次丟很多東西：截圖、文字段落、檔案、URL。
+請你「分類 + 馬賽克 + 寫回知識庫」全自動歸檔，不要問我每個放哪。
+
+<b>【自動分類規則】</b>
+我丟的東西 → 你判斷類別 → 寫到對應檔（沒檔就建）：
+
+  過去爆過的貼文（文字／截圖）   → <i>07_過去成功貼文.md</i>
+  過去 flop 的貼文                 → <i>08_過去失敗貼文.md</i>
+  客戶 LINE／IG DM 截圖／文字     → <i>09_客戶見證庫.md</i>
+  廠商給的產品規格／官網／DM     → <i>04_產品SKU.md</i>
+                                    （自動拆 5 句 hook + 法規禁字 + 客戶常問 5 題）
+  競品 IG 帳號截圖／URL           → <i>11_競品分析.md</i>
+  Pinterest 風格參考圖             → 暫存，PART 1.6 反向工程用
+  客戶常問問題                    → <i>10_常見Q&A.md</i>
+  我隨手寫的人生片段              → 併入 <i>01_個人故事.md</i> 對應段落
+  人物照／產品照                   → 不寫進知識庫，呼叫 <i>upload_image</i> 進素材庫對照表
+  不確定怎麼分                    → <i>99_暫存箱.md</i>，回報後我手動歸
+
+<b>【自動處理規則】</b>
+  ✓ 客戶名字 / 頭像 / 電話 / Email → 全部馬賽克化（███）才存
+  ✓ 法規敏感字（治療 / 療效 / 100% / 神奇）→ 標紅燈 + 給替代詞
+  ✓ 重複內容 → 自動去重，告訴我「已合併」
+  ✓ 每丟一批，你回報：
+     「✅ 收到 X 個素材：A 個歸 07、B 個歸 09、C 個是 Pinterest 暫存」
+
+<b>【現在開始】</b>
+我會分批丟 — 每批丟完你就跑分類。準備好了就回我「準備好，開始丟」。</div>
+
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>04 / 07 / 08 / 09 / 10 / 11 等 知識庫 檔案分類好＋馬賽克化＋法規護欄。後面所有 Skill 自動讀這些檔，寫出來像你。</div>
+</section>
+
+<!-- ============ SLIDE 7 · 1.4 寫個人故事 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 1 · 前置準備</span><span class="pg">7</span></div>
+  <h2 class="h">1.4　寫個人故事（6 段結構）</h2>
+  <h3 class="sub">這是 Claude 寫貼文「像不像你」的根本。AI 不能虛構，必須你親自寫第一版，AI 潤稿。</h3>
+
+  <div class="row">
+    <div class="card"><span class="tag">單檔模式</span><h5>主人格故事</h5>
+      <p>大多數學員：1 份 1500 字的核心故事 → <code>01_個人故事.md</code></p>
+    </div>
+    <div class="card"><span class="tag">多檔模式</span><h5>多面向 / 多階段故事</h5>
+      <p>有副業 / 雙身份 / 不同階段（媽媽前 vs 媽媽後）：分檔存 <code>01a_xxx.md</code>、<code>01b_xxx.md</code>，後面 Skill 會問你「這篇要套哪一份」</p>
+    </div>
+  </div>
+
+  <div class="code"><span class="label">STORY · 6 段引導</span><button class="copy">Copy</button>啟動 <i>six-section-story-writer</i> Skill，6 段引導模式。
+
+<b>【模式選擇】</b>
+我要寫的故事數量：(單檔 / 多檔，我選 ___)
+  · 單檔 = 一份 1500 字主故事，存 <i>01_個人故事.md</i>
+  · 多檔 = 我有 N 個面向（例：媽媽前 / 媽媽後 / 副業）
+          請各別存 <i>01a_xxx.md</i>、<i>01b_xxx.md</i>... 命名你來幫我取
+
+<b>【你的引導規則】</b>
+  ✓ 一段一段問，<b>每段最多 2 題引導問句</b>（不要一次倒一堆）
+  ✓ 我講不清楚 → 給我 3 個選項讓我選
+  ✓ 不要替我虛構任何細節（時間、地點、人物原話）
+  ✓ 我答完一段 → 立刻潤稿（保留我的口頭禪、語氣、情緒）→ 給我看
+  ✓ 我說「OK」→ 進下一段；我說「再補一個細節」→ 你問細節再潤
+  ✓ 6 段全部 OK 後，整合成完整文 → <i>upload_image</i> 不需要、直接寫進知識庫
+
+<b>【6 段框架】</b>
+  1. 起點（100-200 字）：童年最深記憶 / 第一份工作
+  2. 高光（100-200 字）：你最被肯定 / 最得意的時刻
+  3. 低谷（150-300 字）：跌得最重的事件 — 具體場景、那天天氣
+  4. 挫折（150-300 字）：低谷時你經歷什麼 — 失眠 / 哭點 / 自我懷疑
+  5. 轉變（200-400 字）：什麼讓你爬起來 — 一句話 / 一個人 / 一個產品
+  6. 願景（100-200 字）：現在你想做什麼 — 具體可量化
+
+<b>【完成後】</b>
+  ✓ 自動寫進 <i>01_個人故事.md</i>（多檔則分別存）
+  ✓ 同步抽出 12 個關鍵詞（口頭禪 / 慣用句）→ 寫進 <i>12_個人關鍵詞庫.md</i>
+  ✓ 回報「✅ 故事已存 + 關鍵詞庫已建」
+
+請從第 1 段開始問我。</div>
+
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>1500 字個人故事（單檔或多檔）+ 自動萃取的 12 關鍵詞庫。後面貼文 / Reels / 廣告寫的話自動帶你的口頭禪。</div>
+</section>
+
+<!-- ============ SLIDE 8 · 1.5 風格路線 A ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 1 · 前置準備</span><span class="pg">8</span></div>
+  <h2 class="h">1.5　設個人風格 · 路線 A：10 風格挑 1</h2>
+  <h3 class="sub">不會選色 / 不懂設計 → 從市場驗證的 10 種風格挑 1。一句話安裝。</h3>
+
+  <table>
+    <tr><th>#</th><th>風格</th><th>適合</th><th>主色</th></tr>
+    <tr><td>1</td><td>莫蘭迪奶油</td><td>溫柔知性 / 高端保養 / 25-45 歲</td><td>#E8DDD4 #B8A99A</td></tr>
+    <tr><td>2</td><td>韓系奶茶</td><td>日常親切 / 保健日用 / 28-40 歲</td><td>#C8A47E #E8D5B9</td></tr>
+    <tr><td>3</td><td>純白極簡</td><td>高級精品 / 醫美抗老 / 30-50 歲</td><td>#FFFFFF #1A1A1A</td></tr>
+    <tr><td>4</td><td>莓果甜心</td><td>浪漫少女 / 香氛彩妝 / 22-35 歲</td><td>#B83B5E #F5C7CE</td></tr>
+    <tr><td>5</td><td>抹茶森林</td><td>自然療癒 / 有機保健 / 28-45 歲</td><td>#87A878 #E8E4D0</td></tr>
+    <tr><td>6</td><td>千禧粉嫩</td><td>活潑年輕 / 學生族 / 18-28 歲</td><td>#FFB6C1 #FF69B4</td></tr>
+    <tr><td>7</td><td>暖陽奶油</td><td>元氣陽光 / 維他命運動 / 25-40 歲</td><td>#F4A261 #FFE8D6</td></tr>
+    <tr><td>8</td><td>復古港風</td><td>文青懷舊 / 漢方滋補 / 30-50 歲</td><td>#8B3A3A #D4B896</td></tr>
+    <tr><td>9</td><td>Y2K 潮流</td><td>個性女王 / 潮流彩妝 / 18-30 歲</td><td>#C77DFF #FFD700</td></tr>
+    <tr><td>10</td><td>黑金高級</td><td>都會質感 / 抗老輕醫美 / 35-55 歲</td><td>#1A1A1A #D4AF37</td></tr>
+  </table>
+
+  <div class="code"><span class="label">STYLE · 一句話安裝</span><button class="copy">Copy</button>啟動 <i>brand-design</i> Skill。
+
+<b>【我選的風格】</b>第 ___ 號（從上表挑 1）
+
+<b>【請完成 4 件事】</b>
+<b>1.</b> 從 Skill 內建風格庫抓對應的完整 Style Token：
+   ✓ 主色 / 輔色 / 點綴 HEX
+   ✓ 中文 / 英文字體選擇 + 字重
+   ✓ 語氣 5 關鍵詞 + 寫作規則 5 條 + Never 5 條
+   ✓ 排版規則（圖文比、留白、邊框）
+   ✓ 圖片風格指示（光線、場景、模特表情）
+
+<b>2.</b> 寫進 <i>05_品牌視覺規範.md</i>，不用我手動存
+
+<b>3.</b> 同步加進 CLAUDE.md 提醒：
+   「所有產出（文字 / 圖片 prompt / 影片 prompt）必須套 05 的 Style Token，
+    不可改色、不可改字體、不可違反 Never 規則」
+
+<b>4.</b> 給我 3 個套用範例驗證：
+   ✓ 一段 200 字貼文（套語氣 + 關鍵詞）
+   ✓ 一段 generate_image prompt（套色溫 + 場景）
+   ✓ 一段 generate_video prompt（套拍攝感 + 動作）
+
+完成後回報「✅ Style Token 已同步 + 3 範例已驗證」。</div>
+
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>1 份 <code>05_品牌視覺規範.md</code> + CLAUDE.md 自動套用 + 3 個驗證範例證明 Token 正常運作</div>
+</section>
+
+<!-- ============ SLIDE 9 · 1.6 風格路線 B ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 1 · 前置準備</span><span class="pg">9</span></div>
+  <h2 class="h">1.6　設個人風格 · 路線 B：Pinterest 反向工程</h2>
+  <h3 class="sub">10 風格沒一個喜歡 → 去 Pinterest 找 3-5 張你看了想 save 的，Claude 拆給你。</h3>
+
+  <div class="callout"><b>30 分鐘流程：</b>① Pinterest 找 3-5 張同風格 reference（搜「instagram story design [風格詞]」例：morandi / coquette / vogue editorial）　② 全部下載　③ 一次拖進 Claude　④ 貼下面 Prompt</div>
+
+  <div class="code"><span class="label">PINTEREST 反向工程</span><button class="copy">Copy</button>我剛拖了 3-5 張 Pinterest 喜歡的設計圖到對話。
+
+啟動 <i>visual-style-explorer</i> Skill，反向工程模式。
+
+<b>【為什麼拖多張】</b>看 1 張 = 容易誤判個別特徵；看 3-5 張同風格 = 你能歸納共通基因。
+
+<b>【請完成 4 階段】</b>
+
+<b>階段 1 · 逐張視覺解構</b>
+每張分析：
+  ✓ 色票（5 個 HEX：背景 / 主色 / 輔色 / 點綴 / 文字）
+  ✓ 字體類型（中文襯線 / 無襯線 / 手寫；英文 serif / sans / script）
+  ✓ 構圖規則（對稱 / 不對稱 / 置中 / 三分法 / 留白比 X%）
+  ✓ 元素清單（照片 / 插畫 / 紋理 / 裝飾 / 拼貼）
+  ✓ 氛圍 5 關鍵詞
+
+<b>階段 2 · 共通基因歸納</b>
+這 3-5 張的共通點：
+  ✓ 共通色票 3-5 個 HEX
+  ✓ 共通字體偏好
+  ✓ 共通構圖傾向
+  ✓ 共通氛圍
+
+<b>階段 3 · 我的專屬 Token 整合</b>
+產出「我的 Pinterest 個人風格 Token」 — 結構：
+  # 風格名稱（你幫我取，要有畫面感，例：「霧霾米白詩集」）
+  # 風格基因一句話 / # 適合 TA / # 色彩 / # 字體 / # 寫作規則 5 條 /
+  # 排版規則 5 條 / # 圖片風格指示
+
+<b>階段 4 · 驗證 + 寫回知識庫</b>
+  ✓ 自動寫進 <i>05b_我的Pinterest風格Token.md</i>
+  ✓ 給我「測試 prompt」 — 套這個 Token 跑 1 張限動圖
+    （呼叫 <i>generate_image</i> model_id=<i>nano_banana_2</i>, aspect_ratio=9:16）
+  ✓ 我看圖 → 像 reference = 成功；不像 → 我講「第 X 點偏離」你重整合
+  ✓ 通過後 CLAUDE.md 加：「所有產出套 05b」
+
+開始階段 1。</div>
+
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>1 份專屬 <code>05b_我的Pinterest風格Token.md</code> + 1 張驗證圖證明 Token 正確 + 比 10 風格庫更精準的個人化視覺</div>
+</section>
+
+<!-- ============ SLIDE 10 · PART 2 標題頁 ============ -->
+<section class="slide part-divider">
+  <div class="num">02</div>
+  <h1>素材庫地基</h1>
+  <p>拍 2 張 + AI 生 30 張 = 你的 32 張內容彈藥庫。<br>後面所有貼文 / 限動 / Reels 配圖，Claude 從這 32 張自動挑。</p>
+</section>
+
+<!-- ============ SLIDE 11 · 2.1 拍 2 張 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 2 · 素材庫</span><span class="pg">11</span></div>
+  <h2 class="h">2.1　拍 2 張關鍵照（這是你今天唯一要動手拍的）</h2>
+  <h3 class="sub">M01 你的正面照 + M02 真實產品照 — 後面 30 張 AI 用這 2 張當樣本生</h3>
+
+  <div class="row">
+    <div class="card"><span class="tag">M01 · 你的正面照</span><h5>拍攝 SOP</h5>
+      <ul>
+        <li><b>環境</b>：自然光窗邊（光從左或右，不要逆光）</li>
+        <li><b>背景</b>：白牆 / 簡單窗景 / 書架（亂桌面不行）</li>
+        <li><b>姿勢</b>：正面看鏡頭，自然微笑或平靜</li>
+        <li><b>解析度</b>：1080p 以上（iPhone 預設都夠）</li>
+        <li><b>禁忌</b>：不套濾鏡、不修圖、不去背、不打閃燈</li>
+      </ul>
+    </div>
+    <div class="card"><span class="tag">M02 · 真實產品照</span><h5>拍攝 SOP</h5>
+      <ul>
+        <li><b>背景</b>：A4 白紙平鋪在桌上</li>
+        <li><b>位置</b>：產品正面朝上，文字面清楚可讀</li>
+        <li><b>角度</b>：從正上方往下拍，產品占畫面 60%+</li>
+        <li><b>光線</b>：自然光從旁邊照進來</li>
+        <li><b>禁忌</b>：絕對不修圖、不去背、不套濾鏡</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout warn"><b>為什麼產品照不能用網路圖？</b>如果產品形狀特別（例：特殊包材、異型瓶身），用文字描述給 AI 100% 畫錯。給真實照片當 reference 才能畫對。</div>
+
+  <h4>拖進 Claude — 30 秒搞定</h4>
+  <div class="code"><span class="label">UPLOAD M01 / M02</span><button class="copy">Copy</button>我剛拖了 2 張照片到對話：第 1 張是我的正面照、第 2 張是我的真實產品照。
+
+請完成：
+<b>1.</b> 呼叫 <i>upload_image</i> 把 2 張上傳到 Higgsfield，取得 hosted URL
+<b>2.</b> 在你的「素材庫對照表」記錄：
+   M01 → [正面照 URL]
+   M02 → [產品照 URL]
+<b>3.</b> 從 M02 自動萃取產品識別特徵（後面圖片 prompt 自動帶）：
+   ✓ 形狀（例：湯匙吸嘴透明扁平包）
+   ✓ 顏色（例：橘黃液體）
+   ✓ 印字（例：品牌名稱 + 規格文字）
+   寫進 <i>04_產品SKU.md</i> 的「產品識別」段
+<b>4.</b> 回報「✅ M01、M02 已上傳，產品特徵已記錄。素材庫目前 2/32」</div>
+
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>素材庫對照表 M01 / M02、產品識別特徵自動寫進 SKU 檔。下一頁開始 AI 自動產 30 張。</div>
+</section>
+
+<!-- ============ SLIDE 12 · 2.2 A 組 10 張 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 2 · 素材庫</span><span class="pg">12</span></div>
+  <h2 class="h">2.2　A 組｜人 + 產品 10 場景（M03–M12）</h2>
+  <h3 class="sub">10 個生活場景 × 同一張臉 × 同一個產品 = 你的「日常使用感」素材包</h3>
+
+  <table>
+    <tr><th>編號</th><th>場景</th><th>拍攝感</th><th>用途</th></tr>
+    <tr><td>M03</td><td>廚房手持</td><td>iPhone selfie</td><td>UGC / Reels 主推</td></tr>
+    <tr><td>M04</td><td>浴室梳妝台</td><td>editorial</td><td>儀式感貼文</td></tr>
+    <tr><td>M05</td><td>辦公桌邊</td><td>lifestyle</td><td>產品教育</td></tr>
+    <tr><td>M06</td><td>咖啡廳餐桌</td><td>editorial</td><td>品牌氛圍</td></tr>
+    <tr><td>M07</td><td>床邊晨光</td><td>lifestyle</td><td>個人故事</td></tr>
+    <tr><td>M08</td><td>鏡前自拍展示</td><td>iPhone selfie</td><td>限動主推</td></tr>
+    <tr><td>M09</td><td>戶外野餐</td><td>editorial</td><td>季節情境</td></tr>
+    <tr><td>M10</td><td>窗邊閱讀</td><td>lifestyle</td><td>慢生活感</td></tr>
+    <tr><td>M11</td><td>梳妝台儀式感</td><td>editorial</td><td>反向觀點貼文</td></tr>
+    <tr><td>M12</td><td>Reels 開箱瞬間</td><td>iPhone 9:16</td><td>限動 / 短 Reels</td></tr>
+  </table>
+
+  <div class="code"><span class="label">A 組 · 一鍵 10 張</span><button class="copy">Copy</button>用 <i>marketing-studio-director</i> 生圖 + <i>visual-consistency-keeper</i> 鎖一致，A 組模式。
+
+<b>【背景】</b>
+你已維護素材庫對照表：M01（我的正面照 URL）+ M02（真實產品照 URL）。
+Style Token 在 <i>05_品牌視覺規範.md</i>（或 05b）。
+產品識別特徵在 <i>04_產品SKU.md</i>。
+
+<b>【任務】</b>
+產 10 張「我 + 我的產品在 10 個生活場景」素材，編號 M03–M12 存進對照表。
+
+<b>【MCP 呼叫鐵則 — 全部你後台跑】</b>
+  · 工具：<i>generate_image</i>
+  · model_id：<i>nano_banana_2</i>（多 reference 鎖人臉+產品最強）
+  · image_url：同時帶 M01 + M02 兩張 URL（雙 reference）
+  · aspect_ratio：4:5（Reels 場景用 9:16）
+  · quality：1080p
+  · enhance_prompt：false（避免 model 把 35 歲改寫成 25 歲）
+  · 每張產 4 變體擇優
+
+<b>【10 場景 prompt 由 Skill 內建，每張共用結構】</b>
+  Same Asian woman from reference 1 (age 35), holding the exact product
+  from reference 2 (shape/color/printed text IDENTICAL).
+  [場景描述]、[拍攝感]、[光線]、[氛圍套 Style Token 色溫]
+  CRITICAL: face IDENTICAL to ref 1, product IDENTICAL to ref 2
+  Negative: do not redesign product, do not change face proportions,
+  do not add Chinese text overlay, no "treatment" "therapy" implications
+
+<b>【執行流程】</b>
+  ✓ 預設「一張一張跑」：產 M03 4 變體 → 輸出每張可點擊連結（[v1](URL) · [v2](URL) · [v3](URL) · [v4](URL)）→ 我選 → 存對照表 + curl 下載到 生圖產出/Mxx_場景名.png → 下一張
+  ✓ 我講「全部一次跑」→ 你分批並行（≤8 並發避 rate limit）
+  ✓ 不滿意 → 我講「M05 光太冷重生暖色」「M07 產品形狀不對重生」
+    → 你只重跑那張，其他不動
+
+<b>【完成後回報】</b>
+  ✅ M03–M12 已存對照表（10/10）
+  ✅ 素材庫目前 12/32（M01–M12）
+  ✅ 預估花費 ~XXX credit ≈ NTD ~XXX
+
+開始跑 M03。</div>
+
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>10 張「同臉 + 同產品 + 不同生活場景」素材，編號 M03–M12 存進對照表。約 NTD 200-300 credit。</div>
+</section>
+
+<!-- ============ SLIDE 13 · 2.3 B 組 10 張 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 2 · 素材庫</span><span class="pg">13</span></div>
+  <h2 class="h">2.3　B 組｜純人物 10 場景（M13–M22）</h2>
+  <h3 class="sub">純粹的你 — 沒有產品的純情緒場景，給「個人故事 / 痛點共鳴 / 反向觀點」貼文用</h3>
+
+  <table>
+    <tr><th>編號</th><th>場景</th><th>情緒</th><th>用途</th></tr>
+    <tr><td>M13</td><td>DSLR 雜誌側臉（咖啡窗）</td><td>沉思</td><td>個人故事封面</td></tr>
+    <tr><td>M14</td><td>iPhone 自拍鏡前無妝</td><td>真實</td><td>痛點共鳴</td></tr>
+    <tr><td>M15</td><td>戶外咖啡笑</td><td>放鬆</td><td>日常生活</td></tr>
+    <tr><td>M16</td><td>窗邊沉思</td><td>低谷</td><td>個人故事低谷段</td></tr>
+    <tr><td>M17</td><td>黃昏夜跑剪影</td><td>突破</td><td>轉變段</td></tr>
+    <tr><td>M18</td><td>辦公專注</td><td>篤定</td><td>反向觀點</td></tr>
+    <tr><td>M19</td><td>側臉剪影暗系</td><td>脆弱</td><td>痛點 hook</td></tr>
+    <tr><td>M20</td><td>微笑望鏡頭</td><td>自信</td><td>客戶見證封面</td></tr>
+    <tr><td>M21</td><td>Reels 講話正面</td><td>真誠</td><td>對嘴 Reels start_image</td></tr>
+    <tr><td>M22</td><td>全身走動戶外</td><td>動感</td><td>動態廣告</td></tr>
+  </table>
+
+  <div class="code"><span class="label">B 組 · 一鍵 10 張</span><button class="copy">Copy</button>用 <i>marketing-studio-director</i> 生圖 + <i>visual-consistency-keeper</i> 鎖一致，B 組模式。
+
+<b>【背景】</b>素材庫已有 M01–M12。本批產 M13–M22 純人物素材。
+
+<b>【MCP 呼叫鐵則】</b>
+  · 工具：<i>generate_image</i>
+  · model_id：<i>nano_banana_2</i>（scene prompt 場景控制最穩，soul_2 enhance_prompt 會覆寫場景描述不可用）
+  · image_url：M01 URL（單 reference）
+  · aspect_ratio：依場景（雜誌 3:4、自拍 9:16、橫景 16:9、其餘 4:5）
+  · quality：1080p
+
+<b>【50/50 拍攝感鐵則 — 自動套】</b>
+  · UGC / 自拍 / 痛點共鳴 / 真實感場景
+    → iPhone selfie aesthetic + FULL DEPTH OF FIELD
+    + natural daylight + casual handheld + NOT cinematic, NOT studio
+  · 雜誌封面 / 反向觀點 / 品牌視覺
+    → editorial portrait + 35mm film texture + soft cinematic lighting
+    + shallow DOF + magazine-quality composition
+
+<b>【共用 prompt 結構，10 場景由 Skill 內建】</b>
+  Same Asian woman from reference (age 35),
+  [場景 + 動作 + 服裝 + 表情 — 對應上表]
+  [拍攝感套 50/50 規則]
+  [氛圍套 05 Style Token 色溫]
+  CRITICAL: face IDENTICAL to reference,
+  do NOT change age (keep 35), do NOT add product (this is solo person batch)
+
+<b>【執行 + 回報】</b>
+  ✓ 預設一張一張跑，每張 4 變體
+  ✓ 輸出每張可點擊連結（[v1](URL) · [v2](URL) · [v3](URL) · [v4](URL)）→ 我選 → 存對照表 + curl 下載到 生圖產出/Mxx_場景名.png → 下一張
+  ✓ 完成後：「✅ M13–M22 已存，素材庫 22/32」
+
+開始跑 M13。</div>
+
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>10 張「純你 + 不同情緒場景」素材，給情感性貼文用。M21 還會當 Reels 對嘴的 start_image 主力。</div>
+</section>
+
+<!-- ============ SLIDE 14 · 2.4 C 組 10 張 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 2 · 素材庫</span><span class="pg">14</span></div>
+  <h2 class="h">2.4　C 組｜純產品 10 風格（M23–M32）</h2>
+  <h3 class="sub">電商主視覺 / FB 廣告 / 蝦皮列表頁 / EDM 全靠這 10 張</h3>
+
+  <table>
+    <tr><th>編號</th><th>風格</th><th>適合品類</th></tr>
+    <tr><td>M23</td><td>純白棚拍 hero</td><td>萬用主視覺（必備）</td></tr>
+    <tr><td>M24</td><td>黑岩盤中藥房</td><td>漢方 / 草本 / 保健</td></tr>
+    <tr><td>M25</td><td>沙漠日落自然系</td><td>有機 / 香料 / 旅行</td></tr>
+    <tr><td>M26</td><td>廚房 lifestyle 早餐</td><td>食品 / 飲品 / 保健</td></tr>
+    <tr><td>M27</td><td>浴室 spa 蒸氣</td><td>美容 / 保養 / 儀式感</td></tr>
+    <tr><td>M28</td><td>實驗室 95% 數據</td><td>機能保健 / 高濃度</td></tr>
+    <tr><td>M29</td><td>木桌植栽田園</td><td>純素 / 養生 / 慢生活</td></tr>
+    <tr><td>M30</td><td>雜誌 flat-lay 平拍</td><td>編輯 / 食譜 / 生活雜誌</td></tr>
+    <tr><td>M31</td><td>液體滴落微距</td><td>飲品 / 油品 / 高曝光廣告</td></tr>
+    <tr><td>M32</td><td>日式禪意榻榻米</td><td>東方草本 / 茶飲 / 漢方</td></tr>
+  </table>
+
+  <div class="code"><span class="label">C 組 · 先問適配再產</span><button class="copy">Copy</button>用 <i>gpt-image-2-director</i>（含文字廣告圖）+ <i>marketing-studio-director</i>，C 組模式（10 風格）。
+
+<b>【背景】</b>素材庫已有 M01–M22。本批產 M23–M32 純產品形象。
+
+<b>【Step 0 · 先問風格適配，不要盲目套全部】</b>
+讀 <i>04_產品SKU.md</i>，分析我的產品的功效 / 客群 / 調性 / 平台，
+再對 10 風格做適配審查：
+  ✓ 高度匹配 ✅ （3-5 種，每天用）
+  ✓ 略微跳但可用 △（1-2 種，節慶 / 季節輪用）
+  ✓ 不適合 ❌ （並說明 vibe 衝突原因）
+
+例：保健養生產品 ≠ 黑金奢華（雖漂亮但客戶看了困惑）。
+告訴我哪 5 種主推、哪 2 種補充、哪 3 種跳過。我點頭 → 進 Step 1。
+
+<b>【Step 1 · MCP 呼叫鐵則】</b>
+  · 工具：<i>generate_image</i>
+  · model_id：
+    - 純產品形象（無中文標題）→ <i>nano_banana_2</i>
+    - 含中文標題 / 賣點 / CTA 文字 → <i>gpt_image_2</i>（中文渲染最強）
+  · image_url：M02 URL（單 reference 鎖產品形狀）
+  · aspect_ratio：1:1（廣告主圖）/ 4:5（IG 大圖）/ 9:16（限動）
+  · quality：1080p
+
+<b>【共用 prompt 結構，10 風格由 Skill 內建】</b>
+  [風格名 — 對應 M23-M32]
+  Premium product photography. Resting on [表面] beside [配件].
+  [光線方向] [色溫] [額外氛圍 — 蒸氣 / 煙霧 / 飛濺水滴]
+  Product 40-60% of frame, sharp focus.
+  CRITICAL: product shape, color, printed text IDENTICAL to reference
+  (do not redesign), preserve "[產品印字]" exactly.
+  [雜誌參考 — Vogue Beauty / Bon Appetit / Conde Nast Traveler / Aesop]
+
+<b>【執行 + 回報】</b>
+  ✓ 我選定主推風格後，每張 4 變體
+  ✓ 每張完成後輸出可點擊連結（[v1](URL) · [v2](URL) · [v3](URL) · [v4](URL)）→ 我選 → curl 下載到 生圖產出/Mxx_場景名.png
+  ✓ 完成後：「✅ M23–M32 已存（或主推 5 種已存）。素材庫 32/32（或 27/32）」
+  ✓ 預估花費 NTD 600-1000
+
+從 Step 0 開始 — 給我 10 風格適配分析。</div>
+
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>10 張（或主推 5-7 張）純產品廣告圖，編號 M23–M32。32 張素材庫滿格，後面 PART 3 所有貼文 / 限動配圖從這 32 張自動挑。</div>
+</section>
+
+<!-- ============ SLIDE 15 · PART 3 標題頁 ============ -->
+<section class="slide part-divider">
+  <div class="num">03</div>
+  <h1>5 模板創作</h1>
+  <p>貼文 / 限動 / 對嘴金句 / Reels / 廣告。<br>每模板一個 Prompt，自動配圖、自動讀故事 / 風格 / SKU — 你只說「我要做 XX」。</p>
+</section>
+
+<!-- ============ SLIDE 16 · 3.1 貼文 5 種對照 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 3 · 5 模板</span><span class="pg">16</span></div>
+  <h2 class="h">3.1　貼文 5 種類型對照</h2>
+  <h3 class="sub">每天 1 種輪流發 = 客戶不會膩 + 演算法吃乾淨</h3>
+
+  <table>
+    <tr><th>類型</th><th>主目的</th><th>頻率</th><th>素材自動抓</th></tr>
+    <tr><td>個人故事</td><td>建立信任</td><td>週 1-2</td><td>封面：M13/M16/M19；內文：M03-M12 帶產品</td></tr>
+    <tr><td>客戶見證</td><td>銷售推力</td><td>週 2-3</td><td>角落：M20；中央：客戶 LINE 截圖（馬賽克）</td></tr>
+    <tr><td>產品教育</td><td>降低銷售阻力</td><td>週 1-2</td><td>主圖：M28/M30；輪播：M03/M05/M11 帶產品</td></tr>
+    <tr><td>反向觀點</td><td>建立記憶 / 流量</td><td>月 2-3</td><td>封面：M13/M18 強立場；對比：M19</td></tr>
+    <tr><td>痛點共鳴</td><td>情緒拉動</td><td>週 1</td><td>場景式：M14/M16/M19 + M27 浴室</td></tr>
+  </table>
+
+  <h4>一週發文表</h4>
+  <table>
+    <tr><th>週一</th><th>週二</th><th>週三</th><th>週四</th><th>週五</th><th>週六</th><th>週日</th></tr>
+    <tr>
+      <td>產品教育<br>20-22 點</td>
+      <td>客戶見證<br>12-14 點</td>
+      <td>休息<br>限動補</td>
+      <td>痛點共鳴<br>21-23 點</td>
+      <td>個人故事<br>20-22 點</td>
+      <td>休息<br>限動補</td>
+      <td>反向觀點<br>15-17 點</td>
+    </tr>
+  </table>
+
+  <div class="callout accent"><b>下一頁就是 5 合 1 萬用 Prompt。</b>不用切 5 個 Skill — 一個 Prompt 帶類型參數，Claude 自動路由 + 自動配圖。</div>
+</section>
+
+<!-- ============ SLIDE 17 · 3.2 貼文通用 Prompt ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 3 · 5 模板</span><span class="pg">17</span></div>
+  <h2 class="h">3.2　貼文萬用 Prompt（5 種 × 單圖 / 輪播 共用）</h2>
+  <h3 class="sub">多填一個「格式」參數：填「單圖」走一張圖流程；填「輪播」自動切換 7 頁深色人像輪播架構</h3>
+
+  <div class="code"><span class="label">POST · 5-IN-1 + CAROUSEL</span><button class="copy">Copy</button>讀取並執行 Skill：`02_12種貼文寫作_post-writer.md`，自動模式。
+
+<b>⚠️【執行前必問清單 — 三項全填才開始，不可自行假設】</b>
+  ① 類型：___（個人故事 / 客戶見證 / 產品教育 / 反向觀點 / 痛點共鳴）
+  ② 主題：___（一句話）
+  ③ 格式：___（單圖 / 輪播）← <b>必填，決定走哪條流程</b>
+  → 若任何一項空白，先問用戶填完再繼續，禁止跳過。
+
+<b>【我要寫的】</b>
+  類型：___（個人故事 / 客戶見證 / 產品教育 / 反向觀點 / 痛點共鳴）
+  主題：___（一句話描述，例：「我改變了這個習慣」、「妳有沒有這種感覺」）
+  產品：___（產品名 — 不寫則不帶產品；客戶見證型可貼客戶原話）
+  格式：___（單圖 / 輪播）← <b>新增：填「輪播」自動切換下方 CAROUSEL 模式</b>
+  已有故事：___（選填 — 貼完整段落；填了則跳過重新生成，直接將此文字拆成 7 頁腳本）
+
+<b>【你自動讀的素材 — 不用我重貼】</b>
+  · <i>01_個人故事.md</i>（個人故事 / 痛點共鳴用）
+  · <i>04_產品SKU.md</i>（產品教育 / 帶產品時用 — 自動引賣點，不發明療效）
+  · <i>05_品牌視覺規範.md</i>（所有圖套色字風格）
+  · <i>06_品牌語氣指南.md</i>（Always 10 / Never 10）
+  · <i>09_客戶見證庫.md</i>（客戶見證型用 — 自動抓對應原話）
+  · <i>12_個人關鍵詞庫.md</i>（口頭禪自動帶）
+
+<b class="c">━━━━━━━━━━  格式 = 單圖  ━━━━━━━━━━</b>
+
+<b>Part A · 文案 3 版本（自動寫進 <i>13_貼文_[類型]_[日期].md</i>）</b>
+  ✓ 短版（300 字）/ 標準（350 字）/ 長版（400 字）
+  ✓ 開頭 30 字畫面感 hook（不要「你是不是也」開頭）
+  ✓ 套 06 語氣 + 12 關鍵詞
+  ✓ 法規護欄：禁字 治療 / 治癒 / 療效 / 100% / 神奇 → 自動替換
+  ✓ 結尾留開放問句
+
+<b>Part B · 自動配圖（從 M01–M32 抓）</b>
+  個人故事 → 封面 1 張（M13/M16/M19 沉思系）+ 內文若帶產品加 1 張（M03-M12）
+  客戶見證 → 1 張角落露臉（M20）+ 客戶截圖框（馬賽克版佔位）
+  產品教育 → 主圖 1 張（M28/M30）+ 輪播 6 格大綱
+  反向觀點 → 封面 1 張（M13/M18 強立場）
+  痛點共鳴 → 場景式 1 張（M14+M27 浴室 / M19+M30 床邊）
+
+  ✓ 告訴我選哪張素材 → 我點頭 → generate_image（文字 overlay 用 gpt_image_2，純情境用 nano_banana_2）
+      aspect_ratio = 4:5  quality = 1080p
+  ✓ 4 變體輸出連結：[v1](URL) · [v2](URL) · [v3](URL) · [v4](URL) → 我選 → curl 下載
+
+<b class="c">━━━━━━━━━━  格式 = 輪播（7 頁深色人像輪播）  ━━━━━━━━━━</b>
+
+<b>STEP 1 · 輪播腳本（7 頁結構，先產文再產圖）</b>
+
+  按類型自動套入對應情緒走向：
+    個人故事  → 共鳴開場 → 低谷場景 × 3 → 轉折洞見 → 現在的我 → 開放收尾
+    痛點共鳴  → 刺痛場景 → 「你是不是也這樣」× 3 → 核心金句 → 行動召喚
+    客戶見證  → 她的 Before → 她說的話 × 3 → After 對比 → 信任收尾
+    反向觀點  → 反直覺主張 → 拆解論點 × 3 → 核心金句 → 留問句
+    產品教育  → 誤解開場 → 真相解析 × 3 → 正確做法 → CTA
+
+  每頁腳本格式（共 7 頁，依序列出）：
+    頁碼｜大字主句（15 字以內）｜副句（25 字以內）｜故事文字（5–7 行散文，每行 ≤20 字，像跟朋友說話）｜情緒關鍵字
+
+  腳本寫完，附整篇 caption（套 06 語氣，結尾開放問句，300 字內）
+
+<b>STEP 2 · 逐頁產圖（gpt_image_2 文字疊圖）</b>
+
+  視覺風格（每頁統一，自動讀 <i>05_品牌視覺規範.md</i> Style Token）：
+    · aspect_ratio = 4:5，quality = 1080p，enhance_prompt = false
+
+  文字排版規則（Editorial Layout）：
+    · 左下角文字區塊，佔圖下方 55%，統一左對齊
+    · 最上層：小寫英文品牌標籤（例：SKIN STORY / WOMEN'S POWER）— 白色 letter-spaced 細體
+    · 主句：超大粗體白字，heavy serif，佔圖高 15-18%
+    · 細分隔線：主句下方 1px 白色橫線，寬度 60%
+    · 副句：分隔線下方，小字細體白字，字級約主句 30-35%（有質感、不搶主句）
+    · 故事文字：副句下方，極小細體白字，字級約主句 20%，寬行距，5–7 行，像說悄悄話
+    · 右下角：頁碼 0X/07 極小白字
+    · Page 1 封面：品牌標籤置頂居中（大寫英文）
+    · Page 6 金句頁：主句文字置中，字最大，不加副句、分隔線與故事文字
+
+  逐頁執行順序：
+    ⚠️ STOP → 先列每頁推薦素材（從 M01–M32）+ 推薦理由表格，<b>等用戶回覆確認後才生圖，禁止自動跳過</b>
+    ✓ 每頁產 2 個變體，<b>圖片完成後立刻附 rawUrl 可點擊連結，禁止只用文字描述結果</b>：[p1-v1](URL) · [p1-v2](URL)，我選完才跑下一頁
+    ✓ 7 頁全選完 → curl 下載到 <i>生圖產出/C[序號]_[類型]_[日期]/</i>
+       命名：C01_p1_封面.png / C01_p2_場景.png … C01_p7_收尾.png
+
+  <b>繁體中文規則：</b>
+    · 所有文字疊圖的中文<b>直接寫入 Prompt</b>，禁用 Unicode escape
+    · Prompt 中標明：Traditional Chinese characters exactly: [繁體字]
+    · 模型若輸出簡體字 → 重跑並加強 Traditional Chinese 關鍵詞
+
+<b>Part C · 資料夾整理（自動執行）</b>
+  ✓ Bash 先確認 <i>生圖產出/C[序號]_[類型]_[YYYYMMDD]/</i> 是否存在，有則直接使用，無則建立
+  ✓ mv 7 張圖進資料夾 + cp caption .md 一起存入
+  ✓ 回報：「✅ C01 輪播資料夾建立完成，共 8 個檔案：7 頁圖 + 1 份 caption」
+
+<b>【不滿意】</b>
+  · 腳本：「第 3 頁太說教，改成像在跟朋友抱怨的語氣，其他別動」
+  · 圖：「主句太小，重新疊一次」「換 M18 當基底重跑 p1」
+  · 整頁重來：「p4 全部重來，情緒要更刺痛」
+
+開始：問我類型 + 主題 + 格式。</div>
+
+  <div class="deliver"><span class="ck">✅</span><b>單圖模式：</b>3 版本文案 + 1 張配圖，15 分鐘完成。&nbsp;&nbsp;<span class="ck">✅</span><b>輪播模式：</b>7 頁腳本 + 7 張文字疊圖 + caption，一次跑完可直接上傳 IG。</div>
+</section>
+
+<!-- ============ SLIDE 19 · 先製造出屬於你的克隆聲音 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 3 · 5 模板</span><span class="pg">18</span></div>
+  <h2 class="h">先製造出屬於你的克隆聲音</h2>
+  <h3 class="sub">Higgsfield 聲音克隆 SOP（網站操作）— 一次性，後面對嘴金句 / Reels / 廣告口白都用這個聲音生成</h3>
+
+  <h4>Step 1 · 進入 Audio</h4>
+  <ul>
+    <li>打開 <code>https://higgsfield.ai/audio</code> → 右下角 <b>Voice Preset</b></li>
+  </ul>
+
+  <h4>Step 2 · 點「Create custom voice」</h4>
+  <ul>
+    <li>黃色按鈕，選擇上傳錄音或直接錄音</li>
+  </ul>
+
+  <h4>Step 3 · 上傳聲音樣本</h4>
+  <ul>
+    <li>建議 1-3 分鐘乾淨錄音</li>
+    <li>安靜房間、無背景噪音</li>
+  </ul>
+
+  <h4>Step 4 · 命名儲存</h4>
+  <ul>
+    <li>取名「我的聲音」存起來</li>
+  </ul>
+
+  <h4>Step 5 · 用克隆聲音生音檔</h4>
+  <ul>
+    <li>下方輸入口白文字</li>
+    <li>Voice Preset 選你的克隆聲音</li>
+    <li>點「<b>GENERATE</b>」（0.15 credit / 次，超便宜）</li>
+  </ul>
+
+  <div class="callout"><b>為什麼先做：</b>克隆過一次，後面所有對嘴金句 / Reels / 廣告口白都能直接用你的聲音生成，不用每次都自己唸。</div>
+</section>
+
+<!-- ============ SLIDE 23 · 3.8 廣告 3 主力 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 3 · 5 模板</span><span class="pg">19</span></div>
+  <h2 class="h">3.8　影片廣告（4 主力 Preset）</h2>
+  <h3 class="sub">①UGC ②Unboxing 改由 Higgsfield Content Factory 一鍵生繁中口白；③Hyper Motion ④Cinematic 維持原 seedance / kling 鐵則</h3>
+
+  <table>
+    <tr><th>Preset</th><th>適合</th><th>底層模型</th><th>建議時長</th></tr>
+    <tr><td>① UGC（最常用）</td><td>全品類 / IG Reels / TikTok</td><td>marketing_studio_video · mode "UGC"</td><td>8-15 秒</td></tr>
+    <tr><td>② Unboxing 開箱</td><td>新品上架 / 限動連發</td><td>marketing_studio_video · mode "Unboxing"</td><td>12 秒</td></tr>
+    <tr><td>③ Hyper Motion</td><td>機能性產品 / 快速吸睛</td><td>seedance_2_0 純 CGI</td><td>8 秒</td></tr>
+    <tr><td>④ 電影感 Cinematic <span class="em">⚠️例外</span></td><td>旗艦/品牌大片 · 有真人 + 環繞運鏡</td><td>kling3_0（例外，見註記）</td><td>10 秒</td></tr>
+  </table>
+
+  <div class="callout accent"><b>✅ ①② 改用 Higgsfield Content Factory：</b>① UGC、② Unboxing 改由 <code>marketing_studio_video</code> 一鍵產出，preset 用 <code>mode</code>（<code>"UGC"</code> / <code>"Unboxing"</code>）指定，<b>口白直接生繁體中文</b>（prompt 用中文寫＋口白「」包＋<code>prompt_language: "zh"</code>＋台灣口音，實測有效、免 CapCut 補配音）。要講話 / ASMR 就 <code>generate_audio: true</code>，畫面 <b>no on-screen text</b>，送件前 <code>select_workspace</code> → 查 <code>balance</code>。</div>
+  <div class="callout warn"><b>⚠️ ③④ 維持原鐵則（不動）：</b>③ Hyper Motion、④ Cinematic 仍走 <code>seedance_2_0</code>（④ 電影感例外用 <code>kling3_0</code>，因環繞運鏡 / whip pan / speed ramp 較強）。其餘照舊：不送 preset 參數、<code>generate_audio=false</code>、畫面 <b>no on-screen text / clean plate</b>（字幕口白 CapCut 後製）、送件前 <code>select_workspace</code> → 查 <code>balance</code>。看到 ④ 指定 Kling 時不要自動改回 seedance。</div>
+
+  <h4>🔀 4 支廣告各別提示詞（單跑、單下載）</h4>
+  <p class="muted" style="font-size:13px">一支一支做：要做哪一種廣告，就貼對應那段，單獨產出、單獨下載。</p>
+
+  <div class="code"><span class="label">AD ① UGC</span><button class="copy">Copy</button>嗨行銷總監
+
+啟動 Higgsfield Content Factory，只做 1 支 UGC 廣告（真人對鏡頭）。
+・影片數量：1 支 · 格式 UGC · 9:16 · 直式
+・產品：附上產品圖（或貼網址）
+・語言：繁體中文口白、台灣口音
+
+→ 照 Content Factory 自己的流程跑就好（自動分析產品 → 用按鈕問我設定 → 我選完直接生成），不用照我的問法。
+※ 中文鐵則：生成時 prompt 用中文寫、口白用「」包原文不翻譯、帶 prompt_language: "zh" 並指明「台灣口音」→ 影片直接講繁中（實測有效）。畫面不要出任何文字（no on-screen text）。</div>
+
+  <div class="code"><span class="label">AD ② UNBOXING</span><button class="copy">Copy</button>嗨行銷總監
+
+啟動 Higgsfield Content Factory，只做 1 支 Unboxing 開箱廣告。
+・影片數量：1 支 · 格式 Unboxing · 9:16 · 直式
+・產品：附上產品圖（或貼網址）
+・語言：繁體中文口白、台灣口音（或選 ASMR 純開箱聲、無口白）
+
+→ 照 Content Factory 自己的流程跑就好（自動分析產品 → 用按鈕問我設定 → 我選完直接生成），不用照我的問法。
+※ 中文鐵則：要口白時 prompt 用中文寫、口白用「」包原文不翻譯、帶 prompt_language: "zh" 並指明「台灣口音」→ 影片直接講繁中。畫面不要出任何文字（no on-screen text）。</div>
+
+  <div class="code"><span class="label">AD ③ HYPER MOTION</span><button class="copy">Copy</button>啟動 marketing-studio-director Skill，只做 1 支：Hyper Motion 純產品。
+【我要做的】類型 Hyper Motion（無真人）· 時長 8s · 特殊要求 ___
+【自動讀素材】M02 產品 + M23–M32 純產品形象（自動挑 1 風格圖）；05_視覺規範 Style Token
+【互動流程 — 必照順序走，沒問完不准生成】
+STEP 1 分析：先看我的產品圖，講出你看到什麼（品類/材質/包裝色/賣點），確認產品認對了。
+STEP 2 出選擇題（一次問完，等我選）：
+　❓Q1 運鏡風格 — 依材質提 3 個變體（例：緩轉+推近精品 hero / 高速環繞甩鏡真 Hyper / 使用瞬間特寫勾食欲，每個附一句為什麼）
+　❓Q2 質感調性 — 依包裝色提 3 個變體（例：溫木自然光 / 深色高級感 / 亮白乾淨風）
+STEP 3 我選完 → 生產品 hero start_image 2 變體（nano_banana_2 · 9:16 · 無真人）→ [v1](URL) · [v2](URL) 讓我選 1
+STEP 4 亮出最終英文 prompt 全文給我看（底稿：product hero every frame · orbit / speed ramp / macro 依 Q1 組合 · 套 05 Style Token 或 Q2 選定調性 · No human · CRITICAL: label/logo/printed text IDENTICAL throughout · no on-screen text, clean plate）→ 我說 OK 才送件
+STEP 5 generate_video · model_id <i>seedance_2_0</i> · start_image=選定圖 · 9:16 · duration 8s · 1080p · generate_audio false
+【完成】curl 下載 AD03_HyperMotion.mp4 → CapCut 後製。送件前 select_workspace → 查 balance。</div>
+
+  <div class="code"><span class="label">AD ④ CINEMATIC ⚠️KLING</span><button class="copy">Copy</button>啟動 marketing-studio-director Skill，只做 1 支：電影感 Cinematic。
+【我要做的】類型 Cinematic（真人 + 環繞）· 時長 10s · 特殊要求 ___
+【自動讀素材】M01 人臉 + M02 產品；05_視覺 / 06_語氣
+【互動流程 — 必照順序走，沒問完不准生成】
+STEP 1 分析：先看我的產品圖，講出你看到什麼（品類/材質/包裝色/賣點），確認產品認對了。⚠️ 範例的霓虹綠+粉是能量飲料色，跟我的產品不搭就**主動換掉**。
+STEP 2 出選擇題（一次問完，等我選）：
+　❓Q1 色塊組合 — 依產品包裝色與品牌調性提 3 組（例：主色系高級感 / 暖琥珀對比能量感 / 莫蘭迪柔電影感，每組附一句為什麼）
+　❓Q2 運鏡強度 — A 全套（orbit + whip pan + speed ramp）/ B 收斂版（orbit + 推近，較穩較精品）
+STEP 3 我選完 → ⚠️ Kling 只吃單張 start_image，先生「人＋產品同框」電影感首幀 2 變體（nano_banana_2 · image=M01+M02 · 9:16）→ [v1](URL) · [v2](URL) 讓我選 1
+STEP 4 亮出最終英文 prompt 全文給我看（底稿：orbiting camera around the woman holding product in abstract void, hard rim light → whip pan to extreme macro of package texture → speed ramp, she looks at camera with attitude → product hero freeze, logo facing camera · 色塊套 Q1 選定 · CRITICAL: face IDENTICAL to start frame, product shape/printed text IDENTICAL throughout · no on-screen text, clean plate）→ 我說 OK 才送件
+STEP 5【⚠️ 本支例外用 Kling】generate_video · model_id <i>kling3_0</i>（非 seedance，例外）· start_image=選定圖 · 9:16 · duration 10s · mode pro · sound off（送件前先 get_cost 估點數）
+（選配）0–3s 純動作 hook 可單獨再生 no-human CGI 段，CapCut 接上。
+【完成】curl 下載 AD04_Cinematic.mp4 → CapCut 後製。送件前 select_workspace → 查 balance。</div>
+</section>
+
+<!-- ============ SLIDE 23.5 · 3.9 影片萬用 Prompt ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 3 · 5 模板</span><span class="pg">20</span></div>
+  <h2 class="h">3.9　影片萬用 Prompt（任何題材 → 分段 JSON 腳本）</h2>
+  <h3 class="sub">這頁是「自由題材」→ 交給 Higgsfield Content Factory：它依內容自動選 preset、排分段計畫、逐段生成（含繁中口白）。</h3>
+
+  <div class="code"><span class="label">VIDEO · 萬用題材（Content Factory）</span><button class="copy">Copy</button>嗨行銷總監
+
+啟動 Higgsfield Content Factory，影片萬用模式 — 任何題材都能拍（產品 / 食物 / 真人口播 / 教學 / 故事 / 場景氛圍）。
+・題材：用一句話描述我想拍什麼
+・主體：附上產品圖 / 人物照 / 場景參考（或貼網址）
+・長度：8s / 15s / 30s / 60s（30s 以上 Content Factory 會自動切成多段 15s 再串）
+・語言：繁體中文口白、台灣口音
+
+→ 照 Content Factory 自己的流程跑就好，不用照我的問法：它會依題材自動選最合適的 preset（真人口播→UGC、步驟教學→Tutorial、品牌大片→TV Spot、創意奇想→Wild Card、開箱→Unboxing），排出分段內容計畫 → 用按鈕問我設定 → 我選完逐段生成。
+
+※ 中文鐵則：要口白時 prompt 用中文寫、口白用「」包原文不翻譯、帶 prompt_language: "zh" 並指明「台灣口音」→ 影片直接講繁中（實測有效）。畫面不要出任何文字（no on-screen text）。
+※ 主體=真人且要對嘴 → 走對嘴流程（中文音檔 lipsync）；主體=產品 / 食物 → 先用產品圖當參考圖再生成。
+※ 自有素材庫沒有的產品 → 用 media_upload_widget 上傳那張圖當參考。送件前 select_workspace → 查 balance；完成立刻附 rawUrl 可點擊連結並 curl 下載到生圖產出資料夾。</div>
+
+  <div class="callout accent"><b>跟 3.8 的差別：</b>3.8 的 ①UGC ②Unboxing 走 Content Factory 的固定廣告格式、單支跑；3.9 是「自由題材」— 讓 Content Factory 依內容自動選 preset、排分段計畫。想拍非廣告的內容片（教學 / 故事 / 場景）走這頁，想跑標準廣告走 3.8。</div>
+</section>
+
+<!-- ============ SLIDE 24 · PART 4 標題頁 ============ -->
+<section class="slide part-divider">
+  <div class="num">04</div>
+  <h1>驗證打勾</h1>
+  <p>不是「聽完就走」 — 用打勾清單核銷你今天的 11 項產出。</p>
+</section>
+
+<!-- ============ SLIDE 25 · 4.1 打勾清單 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 4 · 驗證</span><span class="pg">22</span></div>
+  <h2 class="h">4.1　今天會帶走的 11 項產出（打勾核銷）</h2>
+  <h3 class="sub">不是「聽完」，是「拿到」。每項都對應一個 PART，沒拿到就回去那一頁重跑。</h3>
+
+  <table>
+    <tr><th width="50">#</th><th>產出</th><th>章節</th><th>打勾</th></tr>
+    <tr><td>1</td><td>Claude Code + 50 個 Skill 安裝</td><td>1.1</td><td>☐</td></tr>
+    <tr><td>2</td><td>Higgsfield MCP 連接 + credit 顯示</td><td>1.2</td><td>☐</td></tr>
+    <tr><td>3</td><td>知識庫 餵料（07/08/09/10/11 等檔）</td><td>1.3</td><td>☐</td></tr>
+    <tr><td>4</td><td>1500 字個人故事 + 12 關鍵詞庫</td><td>1.4</td><td>☐</td></tr>
+    <tr><td>5</td><td>Style Token（05 或 05b 路線擇一）</td><td>1.5 / 1.6</td><td>☐</td></tr>
+    <tr><td>6</td><td>M01 你的正面照 + M02 真實產品照</td><td>2.1</td><td>☐</td></tr>
+    <tr><td>7</td><td>A 組 10 張人+產品場景（M03–M12）</td><td>2.2</td><td>☐</td></tr>
+    <tr><td>8</td><td>B 組 10 張純人物場景（M13–M22）</td><td>2.3</td><td>☐</td></tr>
+    <tr><td>9</td><td>C 組 10 張純產品形象（M23–M32）</td><td>2.4</td><td>☐</td></tr>
+    <tr><td>10</td><td>1 篇完整貼文（5 種任選）+ 自動配圖</td><td>3.2</td><td>☐</td></tr>
+    <tr><td>11</td><td>1 支廣告片（4 主力 preset 任選）</td><td>3.8</td><td>☐</td></tr>
+  </table>
+
+  <div class="callout ok"><b>11 項全打勾 = 你回家後可以連發 1 個月內容沒問題。</b><br>沒打勾的項目，回對應章節 Prompt 重貼一次。Claude 會接著上次進度繼續。</div>
+</section>
+
+<!-- ============ SLIDE 27 · 結語 + 30 天 ============ -->
+<section class="slide" style="background:linear-gradient(135deg,#EAF7FC 0%,#FFFFFF 60%)">
+  <div class="s-head"><span class="brand">課後啟動</span><span class="pg">23</span></div>
+  <h2 class="h" style="margin-top:40px">30 天行動方案 + 一句送你</h2>
+  <h3 class="sub">今天的 11 項是火種，30 天每天 1 個任務把它變肌肉記憶。</h3>
+
+  <div class="code"><span class="label">DAY 1 START</span><button class="copy">Copy</button>啟動 <i>daily-30min-coach</i> Skill。
+
+我今天剛上完 Biotree AI 電商內容實戰班，完成課堂上的 11 項產出。
+請啟動 30 天行動方案：
+
+<b>【你的工作】</b>
+  ✓ 每天早上 9:00 給我「今日 1 個任務」（從 5 模板輪流，配發文表）
+  ✓ 我做完打卡 → 你給回饋 + 微調建議
+  ✓ 每週日做「本週數據盤點」（IG 觸及 / 互動 / 留言）+ 下週微調
+  ✓ 30 天結束做「畢業驗收」 — 對比第 1 天 vs 第 30 天的內容力
+
+<b>【30 天節奏】</b>
+  Week 1 重信任：3 客戶見證 + 2 個人故事
+  Week 2 重專業：3 產品教育 + 2 反向觀點
+  Week 3 重情緒：3 痛點共鳴 + 2 個人故事
+  Week 4 重轉換：2 客戶見證 + 1 反向觀點 + 1 廣告片 + 月底促銷文
+
+從 Day 1 開始 — 給我今天的任務。</div>
+
+  <h4 style="margin-top:48px;color:var(--mute)">最後一句</h4>
+  <p style="font-size:32px;font-weight:800;line-height:1.4;color:var(--ink);margin:18px 0;letter-spacing:-1px">
+    「妳不是在賣產品，<br>妳是在賣『跟妳買』這個體驗。」
+  </p>
+  <p class="muted">— Elvis · ViralArc AI · 2026</p>
+</section>
+
+<!-- ============ SLIDE 29 · Before & After ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">技能包</span><span class="pg">24</span></div>
+  <h2 class="h" style="margin-top:32px">Before &amp; After 圖文組合包</h2>
+  <h3 class="sub">保養品最強素材 — 情緒對比，不是功效對比。2 張圖 + 1 篇文，讓粉絲說「這就是我」</h3>
+
+  <div class="why-box" style="background:var(--card);border-radius:12px;padding:20px 24px;margin:24px 0;display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+    <div>
+      <div style="font-size:12px;color:var(--mute);letter-spacing:1px;margin-bottom:8px">為什麼有效</div>
+      <ul class="lst" style="margin:0">
+        <li>讀者自動代入 → 「Before 就是我」</li>
+        <li>After 給她一個可以期待的狀態</li>
+        <li>不誇大功效，說的是感受 → 合規 ✅</li>
+        <li>2 張圖比 1 張多 2x 停留時間</li>
+      </ul>
+    </div>
+    <div>
+      <div style="font-size:12px;color:var(--mute);letter-spacing:1px;margin-bottom:8px">合規鐵則</div>
+      <ul class="lst" style="margin:0">
+        <li>❌ 「皮膚變光滑了」（功效宣稱）</li>
+        <li>✅ 「早起不再是在跟自己作戰」</li>
+        <li>❌ 「黑眼圈消失了」</li>
+        <li>✅ 「腦袋感覺清楚了一點」</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;margin-bottom:24px">
+    <div style="background:var(--card);border-radius:10px;padding:16px;text-align:center">
+      <div style="font-size:20px;margin-bottom:6px">😓</div>
+      <div style="font-size:11px;font-weight:700;color:var(--mute);letter-spacing:1px">BEFORE</div>
+      <div style="font-size:13px;margin-top:6px">以前的狀態<br>疲憊 / 撐著走 / 腦袋悶</div>
+    </div>
+    <div style="background:var(--card);border-radius:10px;padding:16px;text-align:center">
+      <div style="font-size:20px;margin-bottom:6px">💡</div>
+      <div style="font-size:11px;font-weight:700;color:var(--mute);letter-spacing:1px">中間發生了什麼</div>
+      <div style="font-size:13px;margin-top:6px">一個小改變<br>30 秒的習慣</div>
+    </div>
+    <div style="background:var(--card);border-radius:10px;padding:16px;text-align:center">
+      <div style="font-size:20px;margin-bottom:6px">🌿</div>
+      <div style="font-size:11px;font-weight:700;color:var(--mute);letter-spacing:1px">AFTER</div>
+      <div style="font-size:13px;margin-top:6px">現在的感覺<br>踏實 / 有在照顧自己</div>
+    </div>
+    <div style="background:var(--card);border-radius:10px;padding:16px;text-align:center">
+      <div style="font-size:20px;margin-bottom:6px">🤍</div>
+      <div style="font-size:11px;font-weight:700;color:var(--mute);letter-spacing:1px">領悟</div>
+      <div style="font-size:13px;margin-top:6px">不是大改變<br>是一個開始</div>
+    </div>
+  </div>
+
+  <div class="callout accent"><b>📸 圖片策略</b><br>
+  Before 圖：nano_banana_2 — 同角色，疲憊感晨間場景，暗光、慵懶、沒拿產品<br>
+  After 圖：nano_banana_2 — 同角色，溫暖晨光、手持產品、眼神平靜有神<br>
+  <b>核心：同一個場景、同一個人，只有「能量感」不同</b>
+  </div>
+
+  <div class="code" style="margin-top:20px"><span class="label">BEFORE &amp; AFTER PROMPT</span><button class="copy">Copy</button>Before &amp; After 圖文組合包
+
+讀取並執行 Skill：02_12種貼文寫作_post-writer.md
+類型：Before &amp; After（結構：Before / 中間發生 / After / 領悟）
+
+【本次主題】
+產品：___（填你的產品名稱）
+Before 狀態：___（例：每天早起都在撐 / 生理期前三天腦袋悶）
+After 感受：___（例：早起不再是在跟自己作戰 / 那幾天好像沒那麼難熬）
+核心情緒：___（例：踏實 / 被接住 / 有在照顧自己）
+
+【文案】
+套用 06_品牌語氣指南.md Always/Never 規則
+輸出：短版（250字）/ 標準版（350字）/ 長版（420字）
+法規掃描：禁用「治療／治癒／療效／100%／神奇」
+
+【生圖 — 2 張對比組】
+圖①_Before（nano_banana_2）：
+同角色，早晨場景，疲憊感，暗色調，未整理髮型，雙手空著，軟焦，
+套 05_品牌視覺規範.md Style Token
+
+圖②_After（nano_banana_2）：
+同角色，同場景，溫暖晨光，手持產品包裝，眼神平靜有神，
+套 05_品牌視覺規範.md Style Token
+
+每張生 4 個變體 → 輸出可點擊連結：
+[Before v1](URL) · [Before v2](URL) · [Before v3](URL) · [Before v4](URL)
+[After v1](URL) · [After v2](URL) · [After v3](URL) · [After v4](URL)
+→ 我選 → curl 下載到 生圖產出/P[序號]_BA_Before.png 和 P[序號]_BA_After.png
+
+存檔：文案 MD + 2 張圖整理進 P[序號]_BeforeAfter_[日期]/ 資料夾</div>
+
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>3 版本文案 + 2 張對比圖（Before 疲憊場景 + After 被照顧場景）+ 完整資料夾，可直接發 IG 輪播或分開發兩天</div>
+</section>
+
+<!-- ============ SLIDE 41 · 風險 + 照著做清單 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">Biotree · 風險與清單</span><span class="pg">25</span></div>
+  <h2 class="h">風險提示 + 開始前照著做清單</h2>
+
+  <div class="row">
+    <div>
+      <h4>常見問題 FAQ</h4>
+      <p><b>Q：會不會被 Threads 封帳號？</b></p>
+      <div class="callout" style="margin-bottom:10px">回覆內容自然、不重複、每天數量不超過 70 則，風險很低。定期抽查 AI 留言確認語氣正常。</div>
+      <p><b>Q：要多久才看到效果？</b></p>
+      <div class="callout" style="margin-bottom:10px">通常 2-3 週開始有感。這套系統是被動累積，不是即時廣告。</div>
+      <p><b>Q：AI 回覆語氣跑掉怎麼辦？</b></p>
+      <div class="callout">定期進後台抽查。在「我想要留言的是」欄位補充「禁止出現的詞語」，例如禁止說「立即購買」「限時優惠」。</div>
+    </div>
+    <div>
+      <h4>開始前照著做清單</h4>
+      <div class="deliver"><span class="ck">✅</span>IG 精選已建立（至少 3 個）</div>
+      <div class="deliver"><span class="ck">✅</span>精選封面視覺統一</div>
+      <div class="deliver"><span class="ck">✅</span>每個精選最後一頁有 CTA</div>
+      <div class="deliver"><span class="ck">✅</span>Biotree 帳號已連結 Threads</div>
+      <div class="deliver"><span class="ck">✅</span>關鍵字清單已填入（至少 10 個痛點詞）</div>
+      <div class="deliver"><span class="ck">✅</span>AI 回覆語氣已設定（含禁止詞）</div>
+      <div class="deliver"><span class="ck">✅</span>每日留言上限設在 50 則以下（初期）</div>
+      <div class="callout ok" style="margin-top:12px"><b>最後一句：</b>不是大聲告訴全世界你在賣東西，而是安靜地出現在真正需要你的人面前。就像你的產品本身——不搶眼，但真實有效。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 42 · 技能包 · 風格複製生圖 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">技能包 · 進階</span><span class="pg">26</span></div>
+  <h2 class="h">技能包 · 風格複製生圖</h2>
+  <h3 class="sub">丟 3–5 張自己的限動截圖 → Claude 解析風格 → 照你的調性生出輪播限動 / 貼文</h3>
+
+  <div class="callout accent"><b>使用時機：</b>你已經有自己習慣的視覺風格，想讓 AI 「學你的感覺」複製出去，不想套預設模板。</div>
+
+  <div class="code"><span class="label">STYLE CLONE · 風格複製</span><button class="copy">Copy</button>讀取並執行 Skill：<i>03_10種限動規劃_story-planner.md</i>，啟動「風格複製生圖」技能包。
+
+<b>【我上傳的截圖】</b>（附上 3–5 張自己的限動截圖）
+  張數：___
+  來源：___（自己的 IG 限動 / 參考帳號）
+
+<b class="c">━━━━━━━━━━  STEP A · 視覺風格解析  ━━━━━━━━━━</b>
+
+讀完截圖後，依序分析並輸出報告：
+
+  色調：主色 / 輔色 / 背景色（HEX 或色名）
+  排版：字體感（粗細 / serif or sans）/ 文字位置 / 字級比例
+  構圖：留白多寡 / 文字佔比 / 人物 or 產品 or 純文字
+  氛圍：3 個關鍵詞（例：溫暖 / 直白 / 閨蜜感）
+  元素：貼圖 / 分隔線 / 品牌標籤 / emoji 習慣
+  語氣：長句 or 短句 / 第一人稱 / 慣用開場白
+
+報告格式：
+  <i>【風格報告】
+  色調：___
+  排版：___
+  構圖：___
+  氛圍關鍵詞：___ / ___ / ___
+  文案語氣：___
+  Style Token（貼進 Prompt 用）：___</i>
+
+<b class="c">━━━━━━━━━━  STEP B · 確認 + 選格式  ━━━━━━━━━━</b>
+
+風格報告輸出後，問我：
+  ① 風格解析對嗎？有要調整的地方嗎？
+  ② 要做哪種內容？
+       A · 限動輪播（3–5 格連續故事）
+       B · 單格限動
+       C · Feed 貼文輪播（4:5）
+  ③ 這次的主題是什麼？（一句話）
+
+<b class="c">━━━━━━━━━━  STEP C · 套風格生圖  ━━━━━━━━━━</b>
+
+確認後執行：
+
+<b>Prompt 組裝規則：</b>
+  · 以 STEP A 提取的 Style Token 為底
+  · 疊加 <i>05_品牌視覺規範.md</i> Style Token（若有品牌檔案）
+  · 有衝突 → 以截圖風格為主，品牌規範為輔
+  · 文字排版保留你慣用的位置與字級比例
+
+<b>生圖規則：</b>
+  · model：<i>gpt_image_2</i>（文字疊圖）
+  · aspect_ratio：9:16（限動）/ 4:5（Feed 貼文）
+  · <b>繁體中文直接寫入 Prompt</b>，標明 Traditional Chinese characters exactly: [文字]
+  · 禁止加「左滑閱讀」— 限動是點擊切換
+  · 右下角格碼：01/0X 格式
+
+<b>逐格產出：</b>
+  ✓ 先列每格主句 + 素材建議，確認後再產圖
+  ✓ 每格完成立刻附 rawUrl 可點擊連結
+  ✓ 全格完成 → curl 下載至 <i>生圖產出/S[序號]_風格複製_[日期]/</i>
+
+<b>【不滿意指令】</b>
+  · 「風格解析太暖，我的色調偏冷」→ 修正 Token 重跑
+  · 「第 2 格字太小」→ 單格重跑
+  · 「整個風格再更像我」→ 重新提取 Token 全部重跑
+
+開始：上傳你的截圖，我立刻分析。</div>
+
+  <div class="row">
+    <div class="card">
+      <div class="tag">STEP A</div>
+      <h5>風格解析</h5>
+      <p>色調 / 排版 / 構圖 / 氛圍 / 元素 / 語氣 — 6 維度拆解，輸出可直接用的 Style Token</p>
+    </div>
+    <div class="card">
+      <div class="tag">STEP B</div>
+      <h5>確認 + 選格式</h5>
+      <p>確認風格報告，選輪播限動 / 單格 / Feed 貼文，定主題</p>
+    </div>
+  </div>
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>完全貼合你既有風格的限動輪播或貼文，不用從零調參數 — Claude 從你的截圖直接學。</div>
+</section>
+
+<!-- ============ SLIDE 43 · Elvis 啟動設定 ============ -->
+<section class="slide">
+  <div class="s-head"><span class="brand">Elvis Content Factory · 安裝指南</span><span class="pg">27</span></div>
+  <h2 class="h">讓 Claude Code 認識 Elvis</h2>
+  <h3 class="sub">一次設定，之後說「嘿 Elvis」就自動啟動 Content Factory。</h3>
+
+  <div class="row">
+    <div>
+      <h4>📦 你需要的檔案</h4>
+      <div class="callout">
+        <b>elvis-creative-skills/claude-app/custom-instructions.txt</b><br>
+        在你下載的 Elvis Content Factory 資料夾裡。
+      </div>
+
+      <h4>🚀 兩種安裝方式</h4>
+      <ol class="steps">
+        <li><b>打開 Claude Code</b>（桌面版 App 或終端機輸入 <code style="background:var(--code-bg);color:var(--code-key);padding:2px 7px;border-radius:5px;font-size:13px">claude</code>）</li>
+        <li><b>把 custom-instructions.txt 拖進對話框</b>（直接從 Finder 拖入）</li>
+        <li><b>貼上下方的提示詞</b>，送出即完成</li>
+      </ol>
+
+      <h4>方式 B · 不想拖檔？</h4>
+      <div class="callout warn">
+        直接在 Claude Code 輸入：<br>
+        <code style="background:var(--code-bg);color:var(--code-key);padding:2px 7px;border-radius:5px;font-size:13px">@/你的路徑/custom-instructions.txt</code> + 以下提示詞
+      </div>
+    </div>
+
+    <div>
+      <h4>📋 複製這段提示詞 → 貼進對話框送出</h4>
+      <div class="code" style="font-size:12.5px">
+        <span class="label">PROMPT</span>
+        <button class="copy">Copy</button>
+        <b>把這份檔案的內容完整寫入 <i>~/.claude/CLAUDE.md</i>。</b>
+
+規則：
+• 如果檔案不存在 → 直接建立並寫入
+• 如果檔案已有內容 → 先讀取，確認沒有重複後合併寫入
+
+完成後回覆：「<i>✅ Elvis Content Factory 已寫入 ~/.claude/CLAUDE.md，說「嘿 Elvis」即可啟動。</i>」
+      </div>
+
+      <h4>✅ 安裝完成的確認方式</h4>
+      <div class="deliver">
+        <span class="ck">✓</span>Claude 回覆「Elvis Content Factory 已寫入」<br>
+        <span class="ck">✓</span>新開一個對話，輸入「嘿 Elvis」<br>
+        <span class="ck">✓</span>看到 4 題 ONBOARDING banner 出現 = 安裝成功
+      </div>
+
+      <div class="callout ok" style="margin-top:12px">
+        <b>💡 全域設定</b>：寫入 <code style="font-size:13px">~/.claude/CLAUDE.md</code> 後，<b>任何資料夾</b>開 Claude Code 都會啟動 Elvis，不需要重複設定。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1 封面 -->
+<section class="slide cover">
+  <span class="badge">BIOTREE · 內部使用手冊 · v1</span>
+  <h1>營運 AI<br><span style="background:linear-gradient(90deg,var(--sky),var(--deep));-webkit-background-clip:text;color:transparent">工具包</span></h1>
+  <p class="lead" style="max-width:680px;color:var(--mute)">6 個 Skill × 5 個 MCP。把「分析數據 → 判斷品質 → 給建議」這些重複工作，變成一句話就跑完。<br>銷售 + 影音團隊適用。</p>
+  <div class="meta">
+    <div><b>使用對象｜銷售組 + 影音組</b><br>一個 Claude 視窗操作 · 不用切平台</div>
+    <div style="text-align:right"><b>v1.0</b><br>2026-06-07</div>
+  </div>
+</section>
+
+<!-- 2 工具包地圖 -->
+<section class="slide">
+  <div class="s-head"><span class="brand">工具包地圖</span><span class="pg">29</span></div>
+  <h2 class="h">這包能幫你做什麼</h2>
+  <h3 class="sub">6 個功能、分兩組。每個功能 = 一支 Skill，講一句話就自動跑完整流程並給建議。</h3>
+  <div class="row">
+    <div class="card"><span class="tag">銷售組</span><h5>① 銷售報表分析　② IG 數據分析</h5>
+      <p>把後台數據與業績報表，自動算趨勢、找異常、出週報與建議。</p></div>
+    <div class="card"><span class="tag">影音組</span><h5>③ 腳本生成　④ 影片審核　⑤ 競品廣告　⑥ 投放品質</h5>
+      <p>從寫腳本、上架前審片、看對手廣告，到投放成效診斷，一條龍。</p></div>
+  </div>
+  <h4>核心心法（一句話）</h4>
+  <div class="callout accent"><b>講一句話，Claude 自動跑完。</b>你只負責做決策 — 數據統整、品質判斷、建議產出，由 Skill 串接 MCP 在後台全自動處理。</div>
+  <table>
+    <tr><th width="60">#</th><th>你只做</th><th>Claude（Skill + MCP）自動做</th></tr>
+    <tr><td>1</td><td>講一句話 / 丟檔案或連結</td><td>總路由判斷 → 啟動對的 Skill</td></tr>
+    <tr><td>2</td><td>看報告、做決定</td><td>讀數據 / 跑分析 / 抓競品 / 審影片 → 出建議</td></tr>
+    <tr><td>3</td><td>（選）說「再深入一點」</td><td>追加分析、產出腳本或圖片</td></tr>
+  </table>
+  <div class="callout"><b>5 個串接的 MCP：</b>Higgsfield（影片審核·病毒分數·生圖）｜Windsor→Google Sheets（IG 後台 + 廣告成效數據）｜Google Drive（讀報表/數據表）｜apify（競品廣告爬蟲）｜Notion（存報告·選配）。</div>
+</section>
+
+<!-- 3 PART1 divider -->
+<section class="slide part-divider">
+  <div class="num">01</div>
+  <h1>前置安裝</h1>
+  <p>裝 Skills、連 MCP、填品牌資料。<br>這一段做完一次，後面所有功能都自動讀得到。</p>
+</section>
+
+<!-- 4 1.1 安裝 Skills -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 1 · 前置安裝</span><span class="pg">31</span></div>
+  <h2 class="h">1.1　安裝工具包（解壓 Zip）</h2>
+  <h3 class="sub">把整包 6 個 Skill + 支援檔放進 Claude，從此「一句話」就能呼叫。</h3>
+  <ol class="steps">
+    <li>收到 <code>biotree-ops-pack.zip</code> → 解壓縮（Mac 雙擊 / Windows 右鍵解壓）</li>
+    <li>看到資料夾結構：<code>00_總路由</code> · <code>營運工具包</code> · <code>_shared</code> · <code>MCP連線設定</code></li>
+    <li>放進你的 Claude Code 專案資料夾</li>
+    <li>用 Claude Code 開這個資料夾 → 自動讀取 <code>.md</code> 檔</li>
+    <li>等 1–2 分鐘讀完 → 貼下面驗證 Prompt</li>
+  </ol>
+  <h4>裝完驗證 — 貼這段進對話</h4>
+  <div class="code"><span class="label">VERIFY</span><button class="copy">Copy</button>我剛把 Biotree 營運工具包傳進知識庫了。請完成 3 件事，只讀檔、不腦補：
+
+<b>1.</b> 列出你讀到的 Skill（每檔開頭有 <i>name:</i> 的才算，應 6 個），按兩組分：
+   銷售組（報表分析 / IG數據）｜影音組（腳本 / 審片 / 競品廣告 / 投放品質）
+<b>2.</b> 確認規則：我講一句話 → 你用「總路由」判斷 → 打開對的檔案照裡面流程跑，不自己改流程
+<b>3.</b> 回報：「✅ 讀到 X 個 Skill，總路由已啟用」。數量不對或缺檔，列出缺哪幾個，我重傳。</div>
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>Claude 認得 6 個 Skill，之後講一句話就自動分派。</div>
+</section>
+
+<!-- 5 1.2 連 MCP -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 1 · 前置安裝</span><span class="pg">32</span></div>
+  <h2 class="h">1.2　連 MCP（一次性，永久受用）</h2>
+  <h3 class="sub">登入 claude.ai → 左下頭像 → <b>Settings → Connectors</b>（需 Pro / Team / Max；Team / Enterprise 要管理員先開）。自訂型貼 URL、官方型直接開啟，都按 <b>Connect</b> 走 OAuth 授權一次即可。</h3>
+  <table>
+    <tr><th width="130">MCP</th><th>給哪個功能</th><th>怎麼連</th></tr>
+    <tr><td><b>Higgsfield</b></td><td>④審片 ⑥前審 ③生圖</td><td>自訂：Add custom connector → URL <code>https://mcp.higgsfield.ai/mcp</code></td></tr>
+    <tr><td><b>Google Drive</b></td><td>①②⑥ 讀報表 / Windsor 表</td><td>官方清單直接開啟 → 用<span class="em">放數據的那個 Google 帳號</span>授權</td></tr>
+    <tr><td><b>apify</b></td><td>⑤競品廣告爬蟲</td><td>自訂：Add custom connector → URL <code>https://mcp.apify.com</code>（OAuth，<span class="em">免 API token</span>）</td></tr>
+    <tr><td>Notion（選）</td><td>存報告</td><td>官方清單直接開啟</td></tr>
+  </table>
+  <div class="callout warn"><b>⚠️ 兩個關鍵：</b>① <b>Google Drive 帳號要對</b> — Windsor 那張 Sheets 要在你授權的同個 Google 帳號名下或分享給它，否則讀不到（見 2.4）。② <b>apify 沒帳號</b>先到 <code>apify.com</code> 免費註冊；點 Connect 會自動開瀏覽器登入授權，不用手動填 token。</div>
+  <h4>裝完驗證 — 貼進對話</h4>
+  <div class="code"><span class="label">VERIFY MCP</span><button class="copy">Copy</button>請確認以下 MCP 已就緒並回報：
+<b>1.</b> Higgsfield：用 <i>balance</i> 查 credit；<i>models_explore</i> 確認 <i>virality_predictor</i> 可用
+<b>2.</b> Google Drive：用 <i>search_files</i> 找得到我的數據表（檔名我稍後給）
+<b>3.</b> apify：用 <i>search-actors</i> 確認搜得到 Facebook Ad Library actor
+<b>4.</b> 回報：「✅ MCP 已就緒，Higgsfield credit = X」</div>
+</section>
+
+<!-- 6 1.3 填品牌資料 -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 1 · 前置安裝</span><span class="pg">33</span></div>
+  <h2 class="h">1.3　填品牌 + 合規資料</h2>
+  <h3 class="sub"><code>_shared</code> 裡兩個空模板，填一次，所有 Skill 自動套用（語氣、品牌色、產業紅線）。</h3>
+  <div class="row">
+    <div class="card"><span class="tag">_shared / 品牌規範.md</span><h5>決定「像不像你」</h5>
+      <p>品牌名、定位、客群、品牌色、字體、語氣 Always/Never、內容支柱。</p></div>
+    <div class="card"><span class="tag">_shared / 合規清單.md</span><h5>決定「能不能發/投」</h5>
+      <p>絕對化用語、未標業配、Meta 廣告政策、產業法規（美妝/食品/金融）。</p></div>
+  </div>
+  <div class="callout warn"><b>⚠️ 沒填：</b>Skill 改用通用設定 — 文案不夠像你、審片抓不到產業紅線。交付前務必填好。</div>
+  <h4>提示詞 — 檢查填了沒，沒填就帶我填</h4>
+  <div class="code"><span class="label">PROMPT</span><button class="copy">Copy</button>請檢查我的品牌資料填好了沒：
+<b>1.</b> 讀 <i>_shared/品牌規範.md</i> 與 <i>_shared/合規清單.md</i>
+<b>2.</b> 確認有沒有還空著或還是範本佔位（<i>___</i>、未填）
+<b>3.</b> 都填好 → 回「<b>✅ 品牌資料完整，可以開始用</b>」
+<b>4.</b> 有缺 → 一項一項問我（一次 1–2 題），我答完你寫回 .md，最後覆誦確認。不要自己編造。</div>
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>Claude 確認完整、或直接帶你把缺的欄位問完填好。</div>
+</section>
+
+<!-- 7 PART2 divider -->
+<section class="slide part-divider">
+  <div class="num">02</div>
+  <h1>設定 Windsor 數據源</h1>
+  <p>②IG數據 與 ⑥投放成效 需要「後台私有數據」。<br>用 Windsor.ai 合法、自動把它同步進 Google Sheets，Skill 就讀得到。</p>
+</section>
+
+<!-- 8 2.1 為什麼 Windsor -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 2 · Windsor</span><span class="pg">35</span></div>
+  <h2 class="h">2.1　為什麼用 Windsor.ai</h2>
+  <h3 class="sub">IG 觸及/儲存/Reels 完看率、廣告 ROAS/CTR — 這些只在後台，爬蟲抓不到。Windsor 走官方 API 合法拉出來。</h3>
+  <table>
+    <tr><th>方案</th><th>拿得到私有數據</th><th>風險</th><th>維護</th><th>結論</th></tr>
+    <tr><td>手動匯出 CSV</td><td>✓</td><td>無</td><td>每次手動</td><td>太累</td></tr>
+    <tr><td>自動爬蟲登入</td><td>✓</td><td>高（會被擋）</td><td>高</td><td>脆弱</td></tr>
+    <tr><td>apify 公開數據</td><td>✗ 不全</td><td>低</td><td>低</td><td>數據不夠</td></tr>
+    <tr><td><b>Windsor → Sheets</b></td><td><span class="em">✓</span></td><td><span class="em">無（官方 API）</span></td><td><span class="em">零（自動刷新）</span></td><td><span class="em">✅ 選這個</span></td></tr>
+  </table>
+  <div class="callout"><b>為什麼贏：</b>官方 API 合法、每日自動刷新、月費低（$19 起）。而且 Skill 讀的是「那張 Sheets」，之後想換 Porter / Coupler 也不用改 Skill。</div>
+</section>
+
+<!-- 9 2.2 註冊 + 連接器 -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 2 · Windsor</span><span class="pg">36</span></div>
+  <h2 class="h">2.2　註冊 + 加連接器</h2>
+  <h3 class="sub">把客戶的 IG 商業帳號 + Meta 廣告帳號授權給 Windsor。</h3>
+  <ol class="steps">
+    <li>到 <code>windsor.ai</code> 註冊（最低方案約 $19/月，含全連接器 + 全輸出）</li>
+    <li>加連接器 <b>Instagram Insights</b>（②要的後台 organic 數據）</li>
+    <li>加連接器 <b>Facebook / Meta Ads</b>（⑥要的廣告成效）</li>
+    <li>用客戶自己的 Meta 帳號登入授權（綁定 IG 商業帳號 + 廣告帳號）</li>
+    <li>看到帳號出現在來源清單 = 授權成功</li>
+  </ol>
+  <div class="callout warn"><b>⚠️ IG 必須是「商業 / 創作者帳號」</b>且已連到 Facebook 粉專，Insights 才拉得到。個人帳號沒有後台數據。</div>
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>Windsor 端已連好 IG + Meta Ads，準備把資料拉進 Google Sheets。</div>
+</section>
+
+<!-- 10 2.3 Get Data into Sheet -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 2 · Windsor</span><span class="pg">37</span></div>
+  <h2 class="h">2.3　Get Data into Sheet（關鍵步驟）</h2>
+  <h3 class="sub">這一步才真的把資料「灌進」Google Sheet。重複做 = 多個分頁。</h3>
+  <ol class="steps">
+    <li>開新 Google Sheet，命名 <code>Biotree_Windsor_數據</code></li>
+    <li>Extensions → Add-ons → Get add-ons → 搜 <b>Windsor.ai</b> → 安裝（一次性）</li>
+    <li>Extensions → Windsor.ai → <b>Get Data into Sheet</b> → 右側出現側邊欄</li>
+    <li>Select data source 選 <b>Instagram Insights</b> → Date range 選 Last 90 days</li>
+    <li>Select fields 照下方欄位勾 → 按 <b>Get Data</b></li>
+    <li>分頁右鍵 Rename 成英文名（Skill 靠名字找）</li>
+    <li>重複做 Meta Ads → 分頁命名 <code>meta_ads</code></li>
+    <li>Extensions → Windsor.ai → <b>Schedule refresh</b> → 設 Daily（之後全自動）</li>
+  </ol>
+  <h4>要勾的欄位（IG · 全選「每篇貼文 <code>media_</code>」層級）</h4>
+  <div class="pills"><span class="pill">media_caption</span><span class="pill">media_type</span><span class="pill">timestamp（發布時間）</span><span class="pill">media_permalink</span><span class="pill">media_reach</span><span class="pill">media_views</span><span class="pill">media_like_count</span><span class="pill">media_comments_count</span><span class="pill">media_saved</span><span class="pill">media_shares</span><span class="pill">media_engagement</span><span class="pill">media_reel_total_interactions</span><span class="pill">media_reel_avg_watch_time</span></div>
+  <div class="callout ok"><b>為什麼是這組（重要）：</b>以上全是「每篇貼文」層級 → 每一列＝一篇貼文，<b>標題和數字鎖死對齊</b>，<code>media_reach</code> 是真‧每篇觸及。</div>
+  <div class="callout"><b>⛔ 不要勾這些（會害資料亂掉）：</b><code>reach</code>／<code>likes</code>／<code>saves</code>／<code>comments</code>／<code>shares</code> 是「帳號<u>每日</u>總和」，跟貼文對不起來；<code>media_impressions</code>／<code>media_plays</code>／<code>story_impressions</code>／<code>carousel_album_impressions</code>／<code>clicks</code> 已被 IG <b>棄用</b>，勾了也是空白。觀看數改用 <code>media_views</code>。</div>
+
+  <h4>要勾的欄位（Meta Ads → <code>meta_ads</code> 分頁）</h4>
+  <div class="pills"><span class="pill">date</span><span class="pill">campaign</span><span class="pill">adset_name</span><span class="pill">ad_name</span><span class="pill">publisher_platform</span><span class="pill">platform_position</span><span class="pill">age / gender / country</span><span class="pill">spend</span><span class="pill">purchase_roas_omni_purchase</span><span class="pill">actions_omni_purchase</span><span class="pill">cost_per_action_type_omni_purchase</span><span class="pill">action_values_omni_purchase</span><span class="pill">impressions</span><span class="pill">reach</span><span class="pill">frequency</span><span class="pill">clicks</span><span class="pill">ctr</span><span class="pill">cpc</span><span class="pill">cpm</span><span class="pill">video_thruplay_watched_actions_video_view</span><span class="pill">quality_ranking</span><span class="pill">engagement_rate_ranking</span><span class="pill">conversion_rate_ranking</span></div>
+  <div class="callout"><b>分組看（對應 ⑥ 投放品質診斷）：</b>維度＝campaign/adset/ad·平台·版位·受眾　｜　成效＝ROAS·購買數·CPP　｜　效率＝CTR·CPC·CPM·頻次　｜　素材＝影片完看(thruplay)。<br>（欄位名以 Windsor「Facebook/Meta Ads」清單為準,找不到時挑語意最接近的。）</div>
+</section>
+
+<!-- 11 2.4 分享帳號 + 驗證 -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 2 · Windsor</span><span class="pg">38</span></div>
+  <h2 class="h">2.4　分享給對的帳號 + 驗證</h2>
+  <h3 class="sub">Skill 透過 Google Drive MCP 讀這張表 — 帳號要對得上，否則讀不到。</h3>
+  <ol class="steps">
+    <li>確認這張 Sheets 在「你 Google Drive MCP 連的那個帳號」名下，或分享給它</li>
+    <li>分頁名稱確認為 <code>ig_posts</code>（貼文/Reels）、<code>meta_ads</code>（廣告）</li>
+    <li>第一列是欄位英文名（Skill 靠欄名抓，不靠順序）</li>
+    <li>貼下面驗證 Prompt 讓 Claude 試讀</li>
+  </ol>
+  <h4>驗證 — 貼進對話</h4>
+  <div class="code"><span class="label">VERIFY DATA</span><button class="copy">Copy</button>我的 Windsor 數據表叫「<i>Biotree_Windsor_數據</i>」。
+請用 Google Drive 找到它、讀 <i>ig_posts</i> 分頁，回報：
+<b>1.</b> 抓到幾列、欄位有哪些
+<b>2.</b> 做資料健檢：若出現「互動 &gt; 觸及」或空值就標記，不要硬算比率
+<b>3.</b> 回報：「✅ 讀到數據，可以跑 ②IG數據分析」</div>
+  <div class="callout warn"><b>⚠️ 兩個常見坑：</b>① 表在別的 Google 帳號 → MCP 讀不到（要分享）。② reach 與互動口徑可能不一致（出現分享&gt;觸及）→ Skill 會自動擋、不硬算，這是正常防呆。</div>
+</section>
+
+<!-- 12 PART3 divider -->
+<section class="slide part-divider">
+  <div class="num">03</div>
+  <h1>六大 Skill 怎麼用</h1>
+  <p>每支一頁：解決什麼、怎麼呼叫、可複製的提示詞。<br>記住一件事 — 講一句話就好，總路由會分派。</p>
+</section>
+
+<!-- 13 3.0 怎麼呼叫 -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 3 · Skill</span><span class="pg">40</span></div>
+  <h2 class="h">3.0　怎麼呼叫 Skill</h2>
+  <h3 class="sub">不用記指令。講一句帶「觸發詞」的話，總路由自動啟動對的 Skill。</h3>
+  <table>
+    <tr><th>你說（觸發詞）</th><th>自動啟動</th></tr>
+    <tr><td>「分析銷售 / 業績 / 報表」+ 丟檔</td><td>① 銷售報表分析</td></tr>
+    <tr><td>「分析 IG / Reels 數據 / 週報」</td><td>② IG 數據分析</td></tr>
+    <tr><td>「寫腳本 / 生腳本 / Reels 腳本」</td><td>③ 腳本生成</td></tr>
+    <tr><td>「審片 / 這支可以發嗎」+ 丟影片</td><td>④ 影片審核（雙路：模型分數＋公式）</td></tr>
+    <tr><td>「競品廣告 / 對手在跑什麼」</td><td>⑤ 競品廣告分析</td></tr>
+    <tr><td>「投放成效 / 廣告診斷 / ROAS」</td><td>⑥ 投放品質分析</td></tr>
+  </table>
+  <div class="callout accent"><b>不滿意就追問。</b>「再深入一點」「換個角度」「只看 Reels」— Skill 是協作不是一次性，多問幾次品質更好。</div>
+</section>
+
+<!-- 14 ① 銷售報表 -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 3 · ① 銷售組</span><span class="pg">41</span></div>
+  <h2 class="h">①　銷售報表分析</h2>
+  <h3 class="sub">解決：人工算業績趨勢、找異常太花時間。丟一張報表 → 出洞察。</h3>
+  <div class="row">
+    <div class="card"><span class="tag">怎麼運作</span><h5>讀表 → 算 → 建議</h5>
+      <p>讀 Excel/CSV/Sheets → 趨勢、客單價、轉換漏斗 → 找主力品項與警訊、抓異常 → 出報告。</p></div>
+    <div class="card"><span class="tag">接的工具</span><h5>xlsx · Google Drive · Notion</h5>
+      <p>輸出：總營收 + 環比 → 該加碼/該檢討的品項 → 這週最該做的一件事。</p></div>
+  </div>
+  <h4>提示詞 — 丟檔後貼這段</h4>
+  <div class="code"><span class="label">PROMPT</span><button class="copy">Copy</button>讀取並執行 Skill：<i>01_銷售報表分析_sales-report-analyst.md</i>。
+分析這份銷售報表（檔案我已丟上來 / 在 Google Sheets「<i>檔名</i>」）。
+我想要：<b>整體健檢 + 找出賣最好/最差 + 異常原因</b>。
+請給：總營收與環比、主力與警訊品項、這週最該做的一件事。
+最後請輸出一份 PDF 報告，並渲染檢查中文/英文/數字都沒有跑版才算完成。</div>
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>一頁可給主管看的銷售洞察 + 可執行建議。</div>
+</section>
+
+<!-- 15 ② IG 數據 -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 3 · ② 銷售組</span><span class="pg">42</span></div>
+  <h2 class="h">②　IG 數據分析</h2>
+  <h3 class="sub">解決：IG 後台數據看不出「為什麼紅、下一步做什麼」。讀 Windsor 同步的數據 → 出週報。</h3>
+  <div class="row">
+    <div class="card"><span class="tag">怎麼運作</span><h5>benchmark + 主題分群</h5>
+      <p>讀 <code>ig_posts</code> → 算 outlier、儲存率 → caption 主題分群對照爆發期 → 找 pattern。</p></div>
+    <div class="card"><span class="tag">接的工具</span><h5>Windsor→Sheets · Google Drive</h5>
+      <p>輸出：週報、爆款共通點、下週選題建議。</p></div>
+  </div>
+  <h4>提示詞</h4>
+  <div class="code"><span class="label">PROMPT</span><button class="copy">Copy</button>讀取並執行 Skill：<i>02_IG數據分析_ig-insights-analyst.md</i>。
+分析我的 IG 數據（Windsor 表「<i>Biotree_Windsor_數據</i>」）。
+範圍：過去 30 天。重點：<b>Reels / 貼文</b>。
+請給週報 + 爆款的共通 pattern + 下週選題建議。
+口徑異常的數字請標記、不要硬算。
+最後請輸出一份 PDF 報告（含趨勢/排行/對照圖），並渲染檢查中文/英文/數字與圖表都沒有跑版才算完成。</div>
+  <div class="deliver"><span class="ck">✅</span><b>實戰驗證：</b>用真數據跑出「情緒畢業片 &gt; 日常 vlog」— 主題級結論可直接指導選題。</div>
+</section>
+
+<!-- 16 ③ 腳本生成 -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 3 · ③ 影音組</span><span class="pg">43</span></div>
+  <h2 class="h">③　腳本生成</h2>
+  <h3 class="sub">解決：每支影片從零想腳本很耗時。給主題 → 出能直接開拍的腳本。</h3>
+  <div class="row">
+    <div class="card"><span class="tag">怎麼運作</span><h5>專業框架寫腳本</h5>
+      <p>6 情緒濾鏡 + 9 Hook 框架(四戒律) + 7 故事結構 + 節奏工藝(長短句/Re-hook) → 3 版 + 字卡 + CTA。</p></div>
+    <div class="card"><span class="tag">同一把尺</span><h5>跟 ④ 審片同框架</h5>
+      <p>③ 用這套「寫」，④ 第2路用同一套「審」逐字稿，標準一致。接續可生圖/對嘴影片。</p></div>
+  </div>
+  <h4>提示詞（照貼，自動跑完整框架）</h4>
+  <div class="code"><span class="label">PROMPT</span><button class="copy">Copy</button>讀取並執行 Skill：<i>03_腳本生成_script-generator.md</i>。
+幫我寫一支短影音腳本。
+主題＝<i>____</i>　時長＝<i>__秒</i>　受眾＝<i>____</i>　業配/必講＝<i>無或____</i>
+其他想補充的＝<i>無或____</i>（任何想塞進腳本的點：靈感、口氣、要避開的雷、指定金句…）
+
+請照框架走：
+1. 先標：核心情緒濾鏡 / Hook 框架(9選1) / 故事結構(7選1)
+2. Hook 過四戒律(一致·價值直達·清晰·好奇)，前3秒視覺+口播+字幕對齊
+3. 中段放 Re-hook；長句後接短句暴擊
+4. 套品牌語氣 + 我的爆款公式(情緒共鳴/義憤示警優先，避免流水帳)
+5. 輸出 3 版(A直接/B親切/C自嘲) + 字卡重點 + 柔性 CTA 3選(不要「請追蹤我」)
+每段格式：[秒數] 🎬畫面 / 🎙️口播 / 📝字幕</div>
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>3 版可直接開拍的腳本，不是大綱。</div>
+</section>
+
+<!-- 17 ④ 影片審核 -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 3 · ④ 影音組</span><span class="pg">44</span></div>
+  <h2 class="h">④　影片審核（雙路合一）</h2>
+  <h3 class="sub">丟一支影片 → 自動分兩路 → 一個總評。逐字稿不用你另外給。</h3>
+  <div class="row">
+    <div class="card"><span class="tag">🟦 第1路 模型分數</span><h5>Higgsfield（客觀）</h5>
+      <p>影片 hook(≤16s) → virality_predictor → 病毒潛力 / Hook 強度 / 留存 sustain + 互動式儀表板。</p></div>
+    <div class="card"><span class="tag">🟨 第2路 爆文公式</span><h5>逐字稿（文字判讀）</h5>
+      <p>自動從影片抽逐字稿 → 對照你已驗證的爆款公式（情緒/義憤/觀點）+ 單一焦點/CTA。</p></div>
+  </div>
+  <h4>提示詞 — 丟影片後貼</h4>
+  <div class="code"><span class="label">PROMPT</span><button class="copy">Copy</button>讀取並執行 Skill：<i>04_影片審核_video-reviewer.md</i>。
+幫我審這支影片（已上傳 / YouTube：<i>____</i>），用途＝<i>自然發文 / 投放</i>。
+影片 hook 交給 Higgsfield 跑分數，逐字稿用我們的爆文公式判讀，
+最後合成一個總評（含最該改的 1–2 件）。
+最後請輸出一份 PDF 審核報告，並渲染檢查中文/英文/數字都沒有跑版才算完成。</div>
+  <div class="callout accent"><b>🟩 綜合總評怎麼合成：</b>兩路一致→結論明確；兩路打架（模型低分 but 命中義憤/爭議）→<b>以爆文公式為主、說明模型為何低估</b>；有真實數據→<b>真實數據最終說了算</b>。</div>
+  <div class="callout warn"><b>⚠️ 限制：</b>模型分數只吃 ≤16 秒 → 長片自動剪 hook 段跑分、整支跑逐場景，不硬湊假分數。實例：某防詐片模型 hook 僅 30，實際 188 萬觀看 → 模型會低估義憤型。</div>
+</section>
+
+<!-- 18 ⑤ 競品廣告 -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 3 · ⑤ 影音組</span><span class="pg">45</span></div>
+  <h2 class="h">⑤　競品廣告分析</h2>
+  <h3 class="sub">解決：不知道對手在投什麼、為什麼有效。抓現役廣告 → 拆打法。</h3>
+  <div class="row">
+    <div class="card"><span class="tag">怎麼運作</span><h5>抓 Ad Library → 拆解</h5>
+      <p>抓 Meta 廣告檔案庫現役廣告 → 拆 hook / 格式 / CTA / 投放時長（越久越是 winner）。</p></div>
+    <div class="card"><span class="tag">接的工具</span><h5>apify · firecrawl · Higgsfield（選配）</h5>
+      <p>輸出：競品打法地圖 + 3 個可借鏡角度（學邏輯不抄外表）。</p></div>
+  </div>
+  <h4>提示詞</h4>
+  <div class="code"><span class="label">PROMPT</span><button class="copy">Copy</button>讀取並執行 Skill：<i>05_競品廣告分析_competitor-ad-analyst.md</i>。
+分析競品廣告。競品＝<i>（品牌名 / FB 粉專 / IG 帳號）</i>。
+我想學＝<i>hook 寫法 / 視覺格式 / 受眾賣點</i>。地區＝台灣。
+請給競品打法地圖 + 3 個我可借鏡的角度。
+最後請輸出一份 PDF 報告，並渲染檢查中文/英文/數字都沒有跑版才算完成。</div>
+  <div class="deliver"><span class="ck">✅</span><b>你會得到：</b>對手正在花錢跑的有效廣告拆解 + 可直接改編的方向。</div>
+</section>
+
+<!-- 19 ⑥ 投放品質 -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 3 · ⑥ 影音組</span><span class="pg">46</span></div>
+  <h2 class="h">⑥　投放品質分析</h2>
+  <h3 class="sub">解決：素材該不該投、在跑的廣告要不要調。分投放前/後兩段。</h3>
+  <div class="row">
+    <div class="card"><span class="tag">投放前 · 預審</span><h5>Higgsfield</h5>
+      <p>廣告影片 → virality 預審 + Meta 政策紅線 → 可投/別投/改了再投。</p></div>
+    <div class="card"><span class="tag">投放後 · 診斷</span><h5>Windsor→Sheets（meta_ads）</h5>
+      <p>讀成效 → ROAS / CPA / 頻次 → 該關/該加碼 + 優化建議。</p></div>
+  </div>
+  <h4>提示詞</h4>
+  <div class="code"><span class="label">PROMPT</span><button class="copy">Copy</button>讀取並執行 Skill：<i>06_投放品質分析_ad-quality-analyst.md</i>。
+投放品質分析。
+<b>A. 投放前：</b>幫我預審這支廣告素材（已上傳）能不能投。
+<b>B. 投放後：</b>讀 Windsor「<i>meta_ads</i>」分頁，診斷哪組該關、該加碼。
+（兩段都要就說「兩段都跑」）
+最後請輸出一份 PDF 診斷報告，並渲染檢查中文/英文/數字都沒有跑版才算完成。</div>
+  <div class="callout"><b>注意：</b>B 段需要 Windsor 已加 Meta Ads 來源（見 PART 2）。沒接成效數據時，先用 A 段預審即可。</div>
+</section>
+
+<!-- 20 PART4 divider -->
+<section class="slide part-divider">
+  <div class="num">04</div>
+  <h1>原則 · 驗證 · 下一步</h1>
+  <p>為什麼這樣設計，以及交付後怎麼開始用。</p>
+</section>
+
+<!-- 21 4.1 設計原則 -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 4 · 收尾</span><span class="pg">48</span></div>
+  <h2 class="h">4.1　設計原則：寧可不給，不給錯的</h2>
+  <h3 class="sub">這套工具的判斷邏輯 — 資料/工具不適用時，誠實降級，不給漂亮但假的數字。</h3>
+  <div class="row3">
+    <div class="card"><span class="tag">原則 1</span><h5>資料不乾淨就降級</h5>
+      <p>偵測到「互動 &gt; 觸及」這種不合理值，自動標記、不硬算比率。</p></div>
+    <div class="card"><span class="tag">原則 2</span><h5>工具限制誠實標註</h5>
+      <p>病毒預測只吃 ≤16 秒；長片不硬湊，改用逐場景分析。</p></div>
+    <div class="card"><span class="tag">原則 3</span><h5>麻煩設定改選配</h5>
+      <p>難找的欄位（media id）改成進階選配，開箱即用。</p></div>
+  </div>
+  <div class="callout ok"><b>為什麼重要：</b>給主管/客戶看的數字必須可信。一個錯的 ROAS 比沒有數字更危險 — 所以系統寧可說「這個口徑不對、我不算」。</div>
+</section>
+
+<!-- 22 4.2 驗證 + 下一步 -->
+<section class="slide">
+  <div class="s-head"><span class="brand">PART 4 · 收尾</span><span class="pg">49</span></div>
+  <h2 class="h">4.2　驗證成果 + 下一步</h2>
+  <h3 class="sub">已用真實資料跑通 2 支，整包邏輯完備。</h3>
+  <div class="row">
+    <div class="card"><span class="tag">已驗證 · ②</span><h5>IG 數據分析</h5>
+      <p>真 Windsor 數據 → 驗出「情緒畢業片 &gt; 日常 vlog」，管線（Sheets→MCP→Skill）全通。</p></div>
+    <div class="card"><span class="tag">已驗證 · ④</span><h5>影片審核</h5>
+      <p>真影片 → 病毒分 42、抓出 hook 太慢 + 修法。雙引擎可用。</p></div>
+  </div>
+  <h4>交付後這樣開始</h4>
+  <ol class="steps">
+    <li>填好 <code>_shared</code> 兩個品牌/合規檔</li>
+    <li>照 PART 1 裝 Skills + 連 MCP</li>
+    <li>照 PART 2 設好 Windsor → Sheets（②⑥ 才會動）</li>
+    <li>從最有感的開始：丟一支影片試 ④，或丟報表試 ①</li>
+  </ol>
+  <div class="callout accent"><b>一句話：</b>把團隊的重複工作，變成一句話就跑完的 Skill。</div>
+</section>
+
+<!-- 23 PART5 divider -->
+<section class="slide part-divider">
+  <div class="num">05</div>
+  <h1>附錄 · Meta 廣告紅線</h1>
+  <p>為什麼廣告會被掐投遞、品質排名全線墊底？<br>兩條最常踩的官方政策，附 transparency.meta.com 原文與正反例。</p>
+</section>
+
+<!-- 24 紅線1 個人屬性 -->
+<section class="slide">
+  <div class="s-head"><span class="brand">附錄 · Meta 紅線</span><span class="pg">51</span></div>
+  <h2 class="h">紅線 1　個人屬性（Personal Attributes）</h2>
+  <h3 class="sub">廣告不得「主張或暗示」受眾的個人屬性 — 包含生理/心理健康（含醫療狀況）、年齡、外貌等。</h3>
+  <div class="callout"><b>Meta 官方原文（直譯）：</b>「廣告<b>不得包含主張或暗示個人屬性</b>的內容。這包括直接或間接主張/暗示一個人的種族、宗教、年齡、性傾向、性別認同、身心障礙、<b>生理或心理健康（包含醫療狀況）</b>、脆弱財務狀況……」<br><span class="muted">來源：transparency.meta.com › ad-standards › Privacy Violations and Personal Attributes</span></div>
+  <h4>官方正反例 ↔ 實際踩線案例</h4>
+  <table>
+    <tr><th>Meta 官方 ❌ 反例（原文）</th><th>對應廣告</th><th>踩到的</th></tr>
+    <tr><td>❌ "Do you have diabetes?"（你有糖尿病嗎？）</td><td>血糖實測</td><td>健康狀況指涉</td></tr>
+    <tr><td>❌ "Are you 18?" / "Questioning your…?"</td><td>是不是一出國就會便秘、孕婦哺乳媽媽不能吃</td><td><span class="em">「你是不是 XX」句型</span></td></tr>
+    <tr><td>❌ "Ready to upgrade your skin to look younger?"</td><td>素顏女神</td><td>暗示外貌不足</td></tr>
+  </table>
+  <div class="callout ok"><b>差別在哪：</b>Meta 允許 ✅「New diabetes treatment available」（講產品），禁止 ❌「Do you have diabetes?」（指著你問）。把「你是不是…」的句型改成「講產品好處」就合規。</div>
+</section>
+
+<!-- 25 紅線2 健康塑身 -->
+<section class="slide">
+  <div class="s-head"><span class="brand">附錄 · Meta 紅線</span><span class="pg">52</span></div>
+  <h2 class="h">紅線 2　健康與塑身（負面自我認知）</h2>
+  <h3 class="sub">減重 / 塑身 / 醫美屬高敏感受限類別 — hook 帶「不夠瘦、不夠美」的暗示，品質分會被壓。</h3>
+  <div class="callout"><b>Meta 官方原文（直譯）：</b>「廣告<b>不得暗示或試圖製造負面的自我認知</b>，或宣稱存在一種『完美體型/外貌』是大家應該追求的，藉此推銷減重、塑身、醫美等健康相關產品。」<br><span class="muted">來源：transparency.meta.com › ad-standards › Health and Wellness</span></div>
+  <div class="row">
+    <div class="card"><span class="tag">廣告不可以</span><h5>負面自我認知</h5>
+      <p>含讓人對外貌產生負面感受的訊息、利用不安全感迎合審美標準、強化負面身體形象、body-shaming。<b>減重產品不得放使用前後對比圖（before/after）</b>。</p></div>
+    <div class="card"><span class="tag">對應廣告</span><h5>減重/外貌訴求</h5>
+      <p>真心推薦瘦瘦、超孅加強組、瘦瘦組合、素顏女神組合 — 全是減重/身材/外貌訴求，Meta 眼中高敏感受限類別。</p></div>
+  </div>
+  <div class="callout warn"><b>結果：</b>句型踩線（你是不是…）＋ 品類踩線（瘦瘦/超孅）→ Meta 默默把品質排名壓到底、降低投遞 → 整盤被掐停。<b>不會收到違規信，看到的就是「品質排名全線墊底 + not_delivering」。</b></div>
+  <div class="callout accent"><b>怎麼救：</b>保留有效的情緒角度，把「指著受眾問身體狀況」改成「講產品好處 + 真實使用情境」，過合規後重投。</div>
+</section>
+</div><!-- /deck -->
+
+<!-- Nav -->
+<div class="nav">
+  <button id="prev">‹</button>
+  <button class="toc-btn" id="tocBtn">目錄</button>
+  <span class="pgnum"><span id="cur">1</span>/<span id="total">27</span></span>
+  <div class="pbar"><i id="pbar"></i></div>
+  <button id="next">›</button>
+</div>
+
+<!-- TOC -->
+<div class="toc" id="toc">
+  <button class="close" id="tocClose">×</button>
+  <h2>AI 電商內容創作實戰班 v13 · 目錄</h2>
+  <ul>
+    <li data-go="1"><span class="pn">01</span>封面</li>
+    <li data-go="2"><span class="pn">02</span>課程地圖</li>
+    <li data-go="3"><span class="pn">03</span>PART 1 · 前置準備</li>
+    <li data-go="4"><span class="pn">04</span>1.1 安裝 Skills</li>
+    <li data-go="5"><span class="pn">05</span>1.2 連 Higgsfield MCP</li>
+    <li data-go="6"><span class="pn">06</span>1.3 餵 知識庫</li>
+    <li data-go="7"><span class="pn">07</span>1.4 寫個人故事</li>
+    <li data-go="8"><span class="pn">08</span>1.5 風格路線 A · 10 風格挑 1</li>
+    <li data-go="9"><span class="pn">09</span>1.6 風格路線 B · Pinterest 反向</li>
+    <li data-go="10"><span class="pn">10</span>PART 2 · 素材庫地基</li>
+    <li data-go="11"><span class="pn">11</span>2.1 拍 2 張關鍵照</li>
+    <li data-go="12"><span class="pn">12</span>2.2 A 組 · 人+產品 10 張</li>
+    <li data-go="13"><span class="pn">13</span>2.3 B 組 · 純人物 10 張</li>
+    <li data-go="14"><span class="pn">14</span>2.4 C 組 · 純產品 10 張</li>
+    <li data-go="15"><span class="pn">15</span>PART 3 · 模板創作</li>
+    <li data-go="16"><span class="pn">16</span>3.1 貼文 5 類型對照</li>
+    <li data-go="17"><span class="pn">17</span>3.2 貼文萬用 Prompt</li>
+    <li data-go="18"><span class="pn">18</span>先製造出屬於你的克隆聲音</li>
+    <li data-go="19"><span class="pn">19</span>3.8 影片廣告 4 主力</li>
+    <li data-go="20"><span class="pn">20</span>3.9 影片萬用 Prompt</li>
+    <li data-go="21"><span class="pn">21</span>PART 4 · 驗證打勾</li>
+    <li data-go="22"><span class="pn">22</span>4.1 11 項打勾清單</li>
+    <li data-go="23"><span class="pn">23</span>結語 + 30 天行動</li>
+    <li data-go="24"><span class="pn">24</span>技能包 · Before &amp; After 組合包</li>
+    <li data-go="25"><span class="pn">25</span>風險提示 + 照著做清單</li>
+    <li data-go="26"><span class="pn">26</span>技能包 · 風格複製生圖</li>
+    <h3>Elvis Content Factory · 安裝</h3>
+    <li data-go="27"><span class="pn">27</span>Elvis 啟動設定 · 寫入 CLAUDE.md</li>
+    <h3>營運 AI 工具包 · 6 大分析 Skill</h3>
+    <li data-go="28"><span class="pn">28</span>營運工具包 · 封面</li>
+    <li data-go="29"><span class="pn">29</span>工具包地圖</li>
+    <li data-go="30"><span class="pn">30</span>PART 1 · 前置安裝</li>
+    <li data-go="31"><span class="pn">31</span>1.1 安裝工具包</li>
+    <li data-go="32"><span class="pn">32</span>1.2 連 MCP</li>
+    <li data-go="33"><span class="pn">33</span>1.3 填品牌 + 合規資料</li>
+    <li data-go="34"><span class="pn">34</span>PART 2 · 設定 Windsor</li>
+    <li data-go="35"><span class="pn">35</span>2.1 為什麼用 Windsor</li>
+    <li data-go="36"><span class="pn">36</span>2.2 註冊 + 加連接器</li>
+    <li data-go="37"><span class="pn">37</span>2.3 Get Data into Sheet</li>
+    <li data-go="38"><span class="pn">38</span>2.4 分享帳號 + 驗證</li>
+    <li data-go="39"><span class="pn">39</span>PART 3 · 六大 Skill</li>
+    <li data-go="40"><span class="pn">40</span>3.0 怎麼呼叫 Skill</li>
+    <li data-go="41"><span class="pn">41</span>① 銷售報表分析</li>
+    <li data-go="42"><span class="pn">42</span>② IG 數據分析</li>
+    <li data-go="43"><span class="pn">43</span>③ 腳本生成</li>
+    <li data-go="44"><span class="pn">44</span>④ 影片審核</li>
+    <li data-go="45"><span class="pn">45</span>⑤ 競品廣告分析</li>
+    <li data-go="46"><span class="pn">46</span>⑥ 投放品質分析</li>
+    <li data-go="47"><span class="pn">47</span>PART 4 · 原則 · 驗證</li>
+    <li data-go="48"><span class="pn">48</span>4.1 設計原則</li>
+    <li data-go="49"><span class="pn">49</span>4.2 驗證 + 下一步</li>
+    <li data-go="50"><span class="pn">50</span>PART 5 · Meta 廣告紅線</li>
+    <li data-go="51"><span class="pn">51</span>紅線 1 · 個人屬性</li>
+    <li data-go="52"><span class="pn">52</span>紅線 2 · 健康與塑身</li>
+  </ul>
+</div>
+
+<script>
+const slides=document.querySelectorAll('.slide');
+const total=slides.length;
+let cur=0;
+const curEl=document.getElementById('cur');
+const totEl=document.getElementById('total');
+const pbar=document.getElementById('pbar');
+totEl.textContent=total;
+
+function go(n){
+  cur=Math.max(0,Math.min(total-1,n));
+  slides.forEach((s,i)=>s.classList.toggle('active',i===cur));
+  curEl.textContent=cur+1;
+  pbar.style.width=((cur+1)/total*100)+'%';
+  if(location.hash!=='#p'+(cur+1))history.replaceState(null,'','#p'+(cur+1));
+  window.scrollTo({top:0,behavior:'instant'});
+}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('toc').classList.contains('open')){
+    if(e.key==='Escape')toggleToc(false);return;
+  }
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown')go(cur+1);
+  if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);
+  if(e.key==='Home')go(0);
+  if(e.key==='End')go(total-1);
+  if(e.key==='Escape')toggleToc(true);
+});
+function toggleToc(force){
+  const t=document.getElementById('toc');
+  t.classList.toggle('open',force===undefined?undefined:force);
+}
+document.getElementById('tocBtn').onclick=()=>toggleToc();
+document.getElementById('tocClose').onclick=()=>toggleToc(false);
+document.querySelectorAll('.toc li').forEach(li=>{
+  li.onclick=()=>{go(parseInt(li.dataset.go)-1);toggleToc(false);};
+});
+// Hash deep link
+const hash=location.hash.match(/#p(\d+)/);
+if(hash)go(parseInt(hash[1])-1);
+
+// Copy buttons
+document.querySelectorAll('.code .copy').forEach(b=>{
+  b.onclick=()=>{
+    const code=b.parentElement;
+    const text=code.innerText.replace(/^Copy\s*VERIFY[A-Z\s·\-0-9]*\n?/g,'').replace(/^Copy\s*/,'').trim();
+    navigator.clipboard.writeText(text).then(()=>{
+      const o=b.textContent;b.textContent='✓ Copied';setTimeout(()=>b.textContent=o,1200);
+    });
+  };
+});
+
+// Touch swipe
+let xs=0;
+document.addEventListener('touchstart',e=>xs=e.touches[0].clientX);
+document.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-xs;
+  if(Math.abs(dx)>60)go(cur+(dx<0?1:-1));
+});
+</script>
+</body>
+</html>
